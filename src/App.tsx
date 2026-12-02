@@ -1,10 +1,8 @@
 import React, { useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
-import { CompanyOverviewSection } from './components/CompanyOverviewSection';
 import { ExperienceStatsSection } from './components/ExperienceStatsSection';
 import { WhatWeDoSection } from './components/WhatWeDoSection';
-import { SelectedWorkSection } from './components/SelectedWorkSection';
 import { HowWeWorkSection } from './components/HowWeWorkSection';
 import { AboutSection } from './components/AboutSection';
 import { ContactSection } from './components/ContactSection';
@@ -36,15 +34,6 @@ export default function App() {
     scrollToSection('contact');
   };
 
-  const handleDiscussProject = (projectType: string, subject: string) => {
-    setContactPrefill((prev) => ({
-      version: prev.version + 1,
-      projectType,
-      message: `Hello SPLANJOX,\n\nI saw "${subject}" under Selected Work and would like to discuss a similar project.`,
-    }));
-    scrollToSection('contact');
-  };
-
   return (
     <div className="min-h-screen bg-white text-[#080F1C] flex flex-col selection:bg-[#2563EB] selection:text-white">
       <a
@@ -61,16 +50,12 @@ export default function App() {
       <main id="main-content" tabIndex={-1} className="flex-grow focus:outline-none">
         <HeroSection
           onStartProject={() => scrollToSection('contact')}
-          onExploreExperience={() => scrollToSection('experience')}
+          onExploreServices={() => scrollToSection('what-we-do')}
         />
-
-        <CompanyOverviewSection />
 
         <ExperienceStatsSection />
 
         <WhatWeDoSection onSelectService={handleSelectService} />
-
-        <SelectedWorkSection onDiscussProject={handleDiscussProject} />
 
         <HowWeWorkSection />
 

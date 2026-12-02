@@ -181,13 +181,12 @@ export const LegalModals: React.FC<LegalModalProps> = ({ type, onClose }) => {
               </div>
               <div>
                 <h4 className="text-sm font-bold text-[#080F1C] mb-1.5">
-                  3. Website Information &amp; Project Descriptions
+                  3. Website Information &amp; Confidentiality
                 </h4>
                 <p>
-                  Project summaries and creative showcases on this website
-                  highlight representative startup collaborations and completed
-                  design work while respecting client confidentiality where
-                  required.
+                  Information presented on this website reflects our current
+                  service capabilities and actual project experience while
+                  respecting client and partner confidentiality.
                 </p>
               </div>
               <div>

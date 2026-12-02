@@ -11,20 +11,23 @@ function AnimatedCounter({
   shouldAnimate: boolean;
 }) {
   const [displayValue, setDisplayValue] = useState(0);
+  const hasCompletedRef = useRef(false);
 
   useEffect(() => {
-    if (!shouldAnimate) return;
+    if (!shouldAnimate || hasCompletedRef.current) return;
 
-    const prefersReducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    ).matches;
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if (prefersReducedMotion) {
+      hasCompletedRef.current = true;
       setDisplayValue(target);
       return;
     }
 
-    const durationMs = 850;
+    const durationMs = 1500;
     let startTime: number | null = null;
     let rafId = 0;
 
@@ -32,99 +35,167 @@ function AnimatedCounter({
       if (startTime === null) {
         startTime = timestamp;
       }
+
       const elapsed = timestamp - startTime;
-      const progress = Math.min(1, elapsed / durationMs);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      setDisplayValue(Math.round(eased * target));
+      const progress = Math.min(1, Math.max(0, elapsed / durationMs));
+      const eased = 1 - Math.pow(1 - progress, 2);
+      const nextValue = Math.min(target, Math.floor(eased * (target + 0.2)));
+
+      setDisplayValue((prev) => (nextValue > prev ? nextValue : prev));
 
       if (progress < 1) {
         rafId = window.requestAnimationFrame(tick);
       } else {
+        hasCompletedRef.current = true;
         setDisplayValue(target);
       }
     };
 
     rafId = window.requestAnimationFrame(tick);
-    return () => window.cancelAnimationFrame(rafId);
+
+    return () => {
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+      }
+    };
   }, [target, shouldAnimate]);
 
+  const formattedValue = String(displayValue).padStart(2, '0');
+  const formattedTarget = String(target).padStart(2, '0');
+
   return (
-    <span aria-label={`${target}${suffix}`}>
-      {displayValue}
-      {suffix}
+    <span
+      className="inline-flex items-baseline tabular-nums"
+      aria-label={`${formattedTarget}${suffix}`}
+    >
+      <span>{formattedValue}</span>
+      <span>{suffix}</span>
     </span>
   );
 }
 
 export const ExperienceStatsSection: React.FC = () => {
   const sectionRef = useRef<HTMLElement | null>(null);
+  const hasTriggeredRef = useRef(false);
   const [hasEnteredView, setHasEnteredView] = useState(false);
 
   useEffect(() => {
     const el = sectionRef.current;
-    if (!el || hasEnteredView) return;
+    if (!el || hasTriggeredRef.current) return;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setHasEnteredView(true);
-            observer.disconnect();
-            break;
-          }
+    let observer: IntersectionObserver | null = null;
+    let rafId = 0;
+
+    const cleanupListeners = () => {
+      observer?.disconnect();
+      observer = null;
+      window.removeEventListener('scroll', handleVisibilityCheck);
+      window.removeEventListener('resize', handleVisibilityCheck);
+    };
+
+    const triggerOnce = () => {
+      if (hasTriggeredRef.current) return;
+      hasTriggeredRef.current = true;
+      setHasEnteredView(true);
+      cleanupListeners();
+    };
+
+    const isElementInViewport = () => {
+      const rect = el.getBoundingClientRect();
+      const viewportHeight =
+        window.innerHeight || document.documentElement.clientHeight;
+      return rect.top <= viewportHeight * 0.92 && rect.bottom >= 0;
+    };
+
+    const handleVisibilityCheck = () => {
+      if (hasTriggeredRef.current) return;
+      if (isElementInViewport()) {
+        triggerOnce();
+      }
+    };
+
+    if (isElementInViewport()) {
+      rafId = window.requestAnimationFrame(() => {
+        triggerOnce();
+      });
+      return () => {
+        if (rafId) {
+          window.cancelAnimationFrame(rafId);
         }
-      },
-      { threshold: 0.25 }
-    );
+      };
+    }
 
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [hasEnteredView]);
+    if (typeof IntersectionObserver !== 'undefined') {
+      observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting || entry.intersectionRatio > 0) {
+              triggerOnce();
+              break;
+            }
+          }
+        },
+        {
+          threshold: [0, 0.1, 0.25],
+          rootMargin: '0px 0px -24px 0px',
+        }
+      );
+      observer.observe(el);
+    }
+
+    window.addEventListener('scroll', handleVisibilityCheck, { passive: true });
+    window.addEventListener('resize', handleVisibilityCheck, { passive: true });
+
+    return () => {
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+      }
+      cleanupListeners();
+    };
+  }, []);
 
   return (
     <section
       ref={sectionRef}
       id="experience-stats"
-      aria-label="SPLANJOX Experience Highlights"
-      className="bg-[#080F1C] text-white py-16 sm:py-20 border-b border-white/10"
+      aria-label="Actual Experience"
+      className="bg-[#080F1C] text-white py-14 sm:py-16 border-b border-white/10"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-          <div className="max-w-xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#3B82F6] mb-2">
-              Actual Experience
-            </p>
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
-              Grounded in Real Delivery.
-            </h2>
-          </div>
-          <p className="text-sm text-slate-400 max-w-md leading-relaxed">
-            Honest milestones from our active startup collaborations and
-            real-world creative engagements—presented without inflated metrics.
-          </p>
-        </div>
+        <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#3B82F6] mb-6 sm:mb-8">
+          Actual Experience
+        </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {EXPERIENCE_STATS.map((stat) => (
+          {EXPERIENCE_STATS.map((stat, index) => (
             <article
               key={stat.id}
-              className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-start gap-5 sm:gap-7"
+              className={`rounded-2xl border border-white/10 bg-white/[0.03] px-6 py-7 sm:px-8 sm:py-8 flex items-center gap-5 sm:gap-7 transition-all duration-700 ease-out motion-reduce:transition-none motion-reduce:opacity-100 motion-reduce:translate-y-0 ${
+                index === 1 ? 'delay-150' : ''
+              } ${
+                hasEnteredView
+                  ? 'opacity-100 translate-y-0'
+                  : 'opacity-0 translate-y-4'
+              }`}
             >
-              <div className="text-4xl sm:text-5xl font-bold tracking-tight text-[#3B82F6] tabular-nums shrink-0 min-w-[4.5rem]">
+              <div className="text-4xl sm:text-5xl font-bold tracking-tight text-[#3B82F6] tabular-nums shrink-0 min-w-[5.25rem] sm:min-w-[6rem]">
                 <AnimatedCounter
                   target={stat.count}
                   suffix={stat.suffix}
                   shouldAnimate={hasEnteredView}
                 />
               </div>
-              <div className="space-y-2">
-                <h3 className="text-lg sm:text-xl font-bold text-white">
-                  {stat.label}
-                </h3>
-                <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                  {stat.description}
-                </p>
-              </div>
+              <h3
+                className={`text-lg sm:text-xl font-bold text-white transition-all duration-700 ease-out motion-reduce:transition-none motion-reduce:opacity-100 motion-reduce:translate-y-0 ${
+                  index === 1 ? 'delay-200' : 'delay-75'
+                } ${
+                  hasEnteredView
+                    ? 'opacity-100 translate-y-0'
+                    : 'opacity-0 translate-y-2'
+                }`}
+              >
+                {stat.label}
+              </h3>
             </article>
           ))}
         </div>

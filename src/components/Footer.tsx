@@ -1,4 +1,11 @@
 import React from 'react';
+import { Linkedin, Mail, MessageCircle } from 'lucide-react';
+import {
+  getLinkedinUrl,
+  getWhatsappUrl,
+  OFFICIAL_EMAIL,
+  OFFICIAL_WEBSITE,
+} from '../config/contactLinks';
 
 interface FooterProps {
   onOpenPrivacy: () => void;
@@ -6,10 +13,7 @@ interface FooterProps {
 }
 
 const FOOTER_LINKS = [
-  { label: 'Home', href: '#home' },
   { label: 'Services', href: '#what-we-do' },
-  { label: 'Selected Work', href: '#experience' },
-  { label: 'How We Work', href: '#how-we-work' },
   { label: 'About', href: '#about' },
   { label: 'Contact', href: '#contact' },
 ];
@@ -18,6 +22,9 @@ export const Footer: React.FC<FooterProps> = ({
   onOpenPrivacy,
   onOpenTerms,
 }) => {
+  const whatsappUrl = getWhatsappUrl();
+  const linkedinUrl = getLinkedinUrl();
+
   const handleScroll = (href: string) => {
     const el = document.getElementById(href.replace('#', ''));
     if (el) {
@@ -73,36 +80,85 @@ export const Footer: React.FC<FooterProps> = ({
 
           <div className="md:col-span-4 space-y-3">
             <h2 className="text-xs font-semibold uppercase tracking-wider text-white">
-              Contact
+              Connect
             </h2>
-            <ul className="space-y-2 text-sm text-slate-400">
+            <ul className="space-y-2.5 text-sm text-slate-400">
               <li>
                 <a
-                  href="mailto:sivarajapratheep175@gmail.com"
-                  className="hover:text-white rounded transition-colors break-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B82F6]"
+                  href={`mailto:${OFFICIAL_EMAIL}`}
+                  className="inline-flex items-center gap-2 hover:text-white rounded transition-colors break-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B82F6]"
                 >
-                  sivarajapratheep175@gmail.com
+                  <Mail className="w-4 h-4 text-[#3B82F6] shrink-0" />
+                  <span>{OFFICIAL_EMAIL}</span>
                 </a>
               </li>
               <li>
+                {whatsappUrl ? (
+                  <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 hover:text-white rounded transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B82F6]"
+                  >
+                    <MessageCircle className="w-4 h-4 text-emerald-400 shrink-0" />
+                    <span>WhatsApp</span>
+                  </a>
+                ) : (
+                  <a
+                    href="#contact"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleScroll('#contact');
+                    }}
+                    className="inline-flex items-center gap-2 hover:text-white rounded transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B82F6]"
+                  >
+                    <MessageCircle className="w-4 h-4 text-emerald-400 shrink-0" />
+                    <span>WhatsApp (via Contact)</span>
+                  </a>
+                )}
+              </li>
+              <li>
+                {linkedinUrl ? (
+                  <a
+                    href={linkedinUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 hover:text-white rounded transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B82F6]"
+                  >
+                    <Linkedin className="w-4 h-4 text-[#3B82F6] shrink-0" />
+                    <span>LinkedIn</span>
+                  </a>
+                ) : (
+                  <a
+                    href="#contact"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleScroll('#contact');
+                    }}
+                    className="inline-flex items-center gap-2 hover:text-white rounded transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B82F6]"
+                  >
+                    <Linkedin className="w-4 h-4 text-[#3B82F6] shrink-0" />
+                    <span>LinkedIn (via Contact)</span>
+                  </a>
+                )}
+              </li>
+              <li className="pt-1 text-xs text-slate-500">
                 <a
-                  href="https://splanjox.vercel.app/"
+                  href={OFFICIAL_WEBSITE}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-white rounded transition-colors break-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B82F6]"
+                  className="hover:text-slate-300 transition-colors"
                 >
-                  https://splanjox.vercel.app/
-                </a>
+                  splanjox.vercel.app
+                </a>{' '}
+                · Sri Lanka
               </li>
-              <li>Sri Lanka</li>
             </ul>
           </div>
         </div>
 
         <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-400">
-          <p>
-            &copy; {new Date().getFullYear()} SPLANJOX.
-          </p>
+          <p>&copy; {new Date().getFullYear()} SPLANJOX.</p>
           <div className="flex items-center gap-6">
             <button
               type="button"

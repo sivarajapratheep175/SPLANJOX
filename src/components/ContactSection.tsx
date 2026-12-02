@@ -5,13 +5,18 @@ import {
   CheckCircle2,
   Copy,
   ExternalLink,
-  Globe,
+  Linkedin,
   Loader2,
   Mail,
   MapPin,
   MessageCircle,
   Send,
 } from 'lucide-react';
+import {
+  getLinkedinUrl,
+  getWhatsappUrl,
+  OFFICIAL_EMAIL,
+} from '../config/contactLinks';
 
 const PROJECT_TYPES = [
   'Technology & Software',
@@ -39,17 +44,6 @@ interface FieldErrors {
   message?: string;
 }
 
-function getWhatsappUrl(): string | null {
-  const raw = import.meta.env.VITE_WHATSAPP_NUMBER as string | undefined;
-  if (!raw) return null;
-  const digits = raw.replace(/\D/g, '');
-  if (digits.length < 8) return null;
-  const prefill = encodeURIComponent(
-    "Hello SPLANJOX, I'd like to discuss a project."
-  );
-  return `https://wa.me/${digits}?text=${prefill}`;
-}
-
 export const ContactSection: React.FC<ContactSectionProps> = ({
   prefillVersion,
   initialProjectType,
@@ -69,6 +63,17 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
   const [copiedEmail, setCopiedEmail] = useState(false);
 
   const whatsappUrl = getWhatsappUrl();
+  const linkedinUrl = getLinkedinUrl();
+
+  const handleRequestChannel = (channelName: 'WhatsApp' | 'LinkedIn') => {
+    setProjectType('Technical Consultation');
+    setMessage(
+      `Hello SPLANJOX,\n\nPlease share your direct ${channelName} link so we can connect regarding a project.`
+    );
+    setStatus('idle');
+    const messageEl = document.getElementById('contact-message');
+    messageEl?.focus();
+  };
 
   useEffect(() => {
     if (prefillVersion === 0) return;
@@ -119,7 +124,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
 
   const handleCopyEmail = async () => {
     try {
-      await navigator.clipboard.writeText('sivarajapratheep175@gmail.com');
+      await navigator.clipboard.writeText(OFFICIAL_EMAIL);
       setCopiedEmail(true);
       setTimeout(() => setCopiedEmail(false), 2000);
     } catch {
@@ -176,7 +181,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
       setStatus('success');
       setDeliveryMode(data.deliveryMode === 'email' ? 'email' : 'stored');
       setServerFeedback(
-        data.message || 'Thank you. Your inquiry has been received by SPLANJOX.'
+        data.message || 'Thank you. Your inquiry has been received.'
       );
       setFullName('');
       setEmail('');
@@ -186,7 +191,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
       setStatus('error');
       setShowMailtoFallback(true);
       setServerFeedback(
-        'Network error while reaching the SPLANJOX server. You can open your pre-filled message in your email app below or write directly to sivarajapratheep175@gmail.com.'
+        'Network error while reaching the server. You can open your pre-filled message in your email app below or write directly to sivarajapratheep175@gmail.com.'
       );
     }
   };
@@ -220,13 +225,13 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   </div>
                   <div className="min-w-0">
                     <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                      Direct Email
+                      Email
                     </p>
                     <a
-                      href="mailto:sivarajapratheep175@gmail.com"
+                      href={`mailto:${OFFICIAL_EMAIL}`}
                       className="text-sm font-semibold text-[#080F1C] hover:text-[#2563EB] transition-colors break-all"
                     >
-                      sivarajapratheep175@gmail.com
+                      {OFFICIAL_EMAIL}
                     </a>
                   </div>
                 </div>
@@ -251,46 +256,63 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                 </button>
               </div>
 
-              {whatsappUrl && (
-                <div className="flex items-center justify-between gap-3 pt-4 border-t border-slate-200">
-                  <div className="flex items-start gap-3.5 min-w-0">
-                    <div className="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-emerald-600 shrink-0">
-                      <MessageCircle className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                        WhatsApp
-                      </p>
-                      <a
-                        href={whatsappUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#080F1C] hover:text-[#2563EB] transition-colors"
-                      >
-                        Chat on WhatsApp
-                        <ExternalLink className="w-3.5 h-3.5" />
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              )}
-
               <div className="flex items-start gap-3.5 pt-4 border-t border-slate-200">
-                <div className="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-[#2563EB] shrink-0">
-                  <Globe className="w-4 h-4" />
+                <div className="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-emerald-600 shrink-0">
+                  <MessageCircle className="w-4 h-4" />
                 </div>
                 <div className="min-w-0">
                   <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                    Website
+                    WhatsApp
                   </p>
-                  <a
-                    href="https://splanjox.vercel.app/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-sm font-semibold text-[#080F1C] hover:text-[#2563EB] transition-colors break-all"
-                  >
-                    https://splanjox.vercel.app/
-                  </a>
+                  {whatsappUrl ? (
+                    <a
+                      href={whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#080F1C] hover:text-[#2563EB] transition-colors"
+                    >
+                      Chat on WhatsApp
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => handleRequestChannel('WhatsApp')}
+                      className="text-sm font-semibold text-[#080F1C] hover:text-[#2563EB] transition-colors cursor-pointer text-left"
+                    >
+                      Request WhatsApp contact
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3.5 pt-4 border-t border-slate-200">
+                <div className="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-[#2563EB] shrink-0">
+                  <Linkedin className="w-4 h-4" />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                    LinkedIn
+                  </p>
+                  {linkedinUrl ? (
+                    <a
+                      href={linkedinUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#080F1C] hover:text-[#2563EB] transition-colors"
+                    >
+                      Connect on LinkedIn
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => handleRequestChannel('LinkedIn')}
+                      className="text-sm font-semibold text-[#080F1C] hover:text-[#2563EB] transition-colors cursor-pointer text-left"
+                    >
+                      Connect via LinkedIn inquiry
+                    </button>
+                  )}
                 </div>
               </div>
 
@@ -320,7 +342,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   <div className="space-y-2">
                     <h3 className="text-xl font-bold text-[#080F1C]">
                       {deliveryMode === 'email'
-                        ? 'Inquiry Sent to SPLANJOX'
+                        ? 'Inquiry Sent'
                         : 'Inquiry Recorded'}
                     </h3>
                     <p className="text-sm sm:text-base text-[#64748B] leading-relaxed">

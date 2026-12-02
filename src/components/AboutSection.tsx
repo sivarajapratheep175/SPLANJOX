@@ -135,9 +135,8 @@ export const AboutSection: React.FC = () => {
 
               <p className="text-sm text-[#64748B] leading-relaxed">
                 Leading product architecture, engineering execution, and
-                technical strategy at SPLANJOX-focused on building honest,
-                problem-first software solutions from Sri Lanka for global
-                utility.
+                technical strategy—focused on building honest, problem-first
+                software solutions from Sri Lanka for global utility.
               </p>
 
               <div className="pt-2 border-t border-slate-100 flex items-center gap-2 text-xs font-medium text-slate-600">
@@ -193,7 +192,7 @@ export const AboutSection: React.FC = () => {
 
               <figcaption className="px-2 pt-3 pb-1 flex flex-wrap items-center justify-between gap-2 text-xs text-[#64748B]">
                 <span className="font-semibold text-[#080F1C]">
-                  SPLANJOX Brand Film
+                  Brand Film
                 </span>
                 <span>Beyond Innovation. Building the Future.</span>
               </figcaption>

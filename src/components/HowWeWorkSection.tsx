@@ -1,30 +1,26 @@
 import React from 'react';
+import { ArrowRight } from 'lucide-react';
 
 const PROCESS_STEPS = [
   {
     number: '01',
     title: 'Discover',
-    description: 'Understand the problem.',
+    description: 'Understand the problem, business goals, and user requirements.',
   },
   {
     number: '02',
     title: 'Plan',
-    description: 'Define the requirements and solution.',
+    description: 'Define the technical architecture, scope, and visual direction.',
   },
   {
     number: '03',
-    title: 'Design',
-    description: 'Create the user experience.',
+    title: 'Build',
+    description: 'Design, engineer, and thoroughly test the complete solution.',
   },
   {
     number: '04',
-    title: 'Develop',
-    description: 'Build and test the product.',
-  },
-  {
-    number: '05',
-    title: 'Launch',
-    description: 'Deploy and provide support.',
+    title: 'Deliver',
+    description: 'Launch cleanly with reliable handoff and ongoing support.',
   },
 ];
 
@@ -40,16 +36,16 @@ export const HowWeWorkSection: React.FC = () => {
             How We Work
           </p>
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#080F1C]">
-            A Clear Process From Problem to Launch.
+            Discover, Plan, Build &amp; Deliver.
           </h2>
           <p className="mt-4 text-base sm:text-lg text-[#64748B] leading-relaxed">
-            Every engagement follows five transparent stages so founders always
-            know what is being built and why.
+            A clear, structured process from early problem discovery to final
+            delivery.
           </p>
         </div>
 
-        {/* Desktop horizontal timeline / Mobile vertical timeline */}
-        <ol className="relative grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-6">
+        {/* Desktop 4-stage timeline / Mobile vertical timeline */}
+        <ol className="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6">
           {/* Desktop connecting line */}
           <div
             aria-hidden="true"
@@ -65,12 +61,20 @@ export const HowWeWorkSection: React.FC = () => {
               {index < PROCESS_STEPS.length - 1 && (
                 <div
                   aria-hidden="true"
-                  className="lg:hidden absolute top-11 bottom-[-2rem] left-5 w-px bg-slate-200"
+                  className="sm:hidden absolute top-11 bottom-[-2rem] left-5 w-px bg-slate-200"
                 />
               )}
 
-              <div className="relative z-10 w-10 h-10 rounded-full bg-[#080F1C] text-white flex items-center justify-center text-xs font-bold tabular-nums shrink-0">
-                {step.number}
+              <div className="relative z-10 flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-[#080F1C] text-white flex items-center justify-center text-xs font-bold tabular-nums shrink-0">
+                  {step.number}
+                </div>
+                {index < PROCESS_STEPS.length - 1 && (
+                  <ArrowRight
+                    aria-hidden="true"
+                    className="hidden lg:inline-block w-4 h-4 text-[#2563EB] bg-white px-0.5 ml-auto"
+                  />
+                )}
               </div>
 
               <div className="pt-0.5 lg:pt-0">
