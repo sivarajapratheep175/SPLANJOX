@@ -59,7 +59,7 @@ export const OurWorkSection: React.FC<OurWorkSectionProps> = ({
             </h2>
             <p className="mt-4 text-base sm:text-lg text-[#64748B] leading-relaxed">
               Every entry below clearly distinguishes deployed work from active
-              internal engineering builds and prototypes—presented without
+              internal engineering builds and prototypes-presented without
               inflated metrics or fabricated client logos.
             </p>
           </div>
