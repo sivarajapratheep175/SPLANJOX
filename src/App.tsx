@@ -5,7 +5,6 @@ import { WhatWeDoSection } from './components/WhatWeDoSection';
 import { CreativeDesignSection } from './components/CreativeDesignSection';
 import { HowWeWorkSection } from './components/HowWeWorkSection';
 import { AboutSection } from './components/AboutSection';
-import { FutureVisionSection } from './components/FutureVisionSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { LegalModals } from './components/LegalModals';
@@ -72,8 +71,6 @@ export default function App() {
         <HowWeWorkSection />
 
         <AboutSection />
-
-        <FutureVisionSection />
 
         <ContactSection
           prefillVersion={contactPrefill.version}
