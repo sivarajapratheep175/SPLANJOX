@@ -3,7 +3,7 @@ import { ArrowRight } from 'lucide-react';
 
 interface HeroSectionProps {
   onStartProject: () => void;
-  onExploreWork: () => void;
+  onExploreServices: () => void;
 }
 
 const CORE_CAPABILITIES = [
@@ -19,14 +19,14 @@ const CORE_CAPABILITIES = [
   },
   {
     step: '03',
-    title: 'Practical AI & Automation',
-    detail: 'Focused integrations that streamline workflows and real operations.',
+    title: 'Creative & Brand Design',
+    detail: 'UI/UX interfaces, brand identity, and modern visual experiences.',
   },
 ];
 
 export const HeroSection: React.FC<HeroSectionProps> = ({
   onStartProject,
-  onExploreWork,
+  onExploreServices,
 }) => {
   return (
     <section
@@ -62,10 +62,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
               <button
                 type="button"
-                onClick={onExploreWork}
+                onClick={onExploreServices}
                 className="inline-flex items-center justify-center min-h-[44px] px-6 py-3.5 rounded-lg border border-white/20 hover:border-white/40 bg-white/5 hover:bg-white/10 text-white text-sm font-semibold transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
-                Explore Our Work
+                Explore Services
               </button>
             </div>
           </div>

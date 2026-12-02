@@ -8,7 +8,7 @@ interface FooterProps {
 const FOOTER_LINKS = [
   { label: 'Home', href: '#home' },
   { label: 'What We Do', href: '#what-we-do' },
-  { label: 'Our Work', href: '#our-work' },
+  { label: 'Creative & Design', href: '#creative-design' },
   { label: 'About', href: '#about' },
   { label: 'Contact', href: '#contact' },
 ];
@@ -49,9 +49,9 @@ export const Footer: React.FC<FooterProps> = ({
           </div>
 
           <div className="md:col-span-3 space-y-3">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-white">
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-white">
               Navigation
-            </h3>
+            </h2>
             <ul className="space-y-2">
               {FOOTER_LINKS.map((link) => (
                 <li key={link.href}>
@@ -71,9 +71,9 @@ export const Footer: React.FC<FooterProps> = ({
           </div>
 
           <div className="md:col-span-4 space-y-3">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-white">
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-white">
               Contact
-            </h3>
+            </h2>
             <ul className="space-y-2 text-sm text-slate-400">
               <li>
                 <a

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { WhatWeDoSection } from './components/WhatWeDoSection';
-import { OurWorkSection } from './components/OurWorkSection';
+import { CreativeDesignSection } from './components/CreativeDesignSection';
 import { HowWeWorkSection } from './components/HowWeWorkSection';
 import { AboutSection } from './components/AboutSection';
 import { FutureVisionSection } from './components/FutureVisionSection';
@@ -35,11 +35,13 @@ export default function App() {
     scrollToSection('contact');
   };
 
-  const handleDiscussSimilarWork = (projectName: string) => {
+  const handleSelectDesignService = (serviceTitle?: string) => {
     setContactPrefill((prev) => ({
       version: prev.version + 1,
-      projectType: 'Web Application',
-      message: `Hello SPLANJOX,\n\nI saw "${projectName}" in your work section and would like to discuss a similar solution.`,
+      projectType: 'Creative & Design',
+      message: serviceTitle
+        ? `Hello SPLANJOX,\n\nI would like to discuss ${serviceTitle} support for our brand or digital product.`
+        : `Hello SPLANJOX,\n\nI would like to discuss creative and design support for our project.`,
     }));
     scrollToSection('contact');
   };
@@ -60,12 +62,12 @@ export default function App() {
       <main id="main-content" tabIndex={-1} className="flex-grow focus:outline-none">
         <HeroSection
           onStartProject={() => scrollToSection('contact')}
-          onExploreWork={() => scrollToSection('our-work')}
+          onExploreServices={() => scrollToSection('what-we-do')}
         />
 
         <WhatWeDoSection onSelectService={handleSelectService} />
 
-        <OurWorkSection onDiscussSimilar={handleDiscussSimilarWork} />
+        <CreativeDesignSection onSelectDesignService={handleSelectDesignService} />
 
         <HowWeWorkSection />
 

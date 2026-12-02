@@ -19,6 +19,7 @@ const ALLOWED_PROJECT_TYPES = new Set([
   'Mobile Application',
   'Backend & API',
   'AI & Automation',
+  'Creative & Design',
   'Technical Consultation',
   'Other',
 ]);

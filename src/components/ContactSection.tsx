@@ -18,6 +18,7 @@ const PROJECT_TYPES = [
   'Mobile Application',
   'Backend & API',
   'AI & Automation',
+  'Creative & Design',
   'Technical Consultation',
   'Other',
 ] as const;

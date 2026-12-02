@@ -162,9 +162,10 @@ export const LegalModals: React.FC<LegalModalProps> = ({ type, onClose }) => {
                 <p>
                   SPLANJOX currently provides startup MVP development, custom
                   web and mobile application development, backend and API
-                  engineering, deployment support, and practical AI automation.
-                  Specific deliverables, timelines, and pricing are defined in a
-                  written Scope of Work agreed upon prior to kickoff.
+                  engineering, creative and UI/UX design, deployment support,
+                  and practical AI automation. Specific deliverables, timelines,
+                  and pricing are defined in a written Scope of Work agreed upon
+                  prior to kickoff.
                 </p>
               </div>
               <div>

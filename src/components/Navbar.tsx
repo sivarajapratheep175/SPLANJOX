@@ -8,7 +8,7 @@ interface NavbarProps {
 const NAV_LINKS = [
   { label: 'Home', href: '#home' },
   { label: 'What We Do', href: '#what-we-do' },
-  { label: 'Our Work', href: '#our-work' },
+  { label: 'Creative & Design', href: '#creative-design' },
   { label: 'About', href: '#about' },
   { label: 'Contact', href: '#contact' },
 ];
@@ -59,7 +59,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onStartProject }) => {
             </span>
           </a>
 
-          <nav aria-label="Primary Navigation" className="hidden md:flex items-center gap-7">
+          <nav aria-label="Primary Navigation" className="hidden md:flex items-center md:gap-5 lg:gap-7">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}

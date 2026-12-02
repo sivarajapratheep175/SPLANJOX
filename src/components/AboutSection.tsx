@@ -168,7 +168,7 @@ export const AboutSection: React.FC = () => {
                     type="button"
                     onClick={togglePlay}
                     aria-label={isPlaying ? 'Pause brand video' : 'Play brand video'}
-                    className="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-[#080F1C]/80 hover:bg-[#080F1C] text-white backdrop-blur-sm transition-colors cursor-pointer"
+                    className="inline-flex items-center justify-center w-11 h-11 rounded-lg bg-[#080F1C]/80 hover:bg-[#080F1C] text-white backdrop-blur-sm transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                   >
                     {isPlaying ? (
                       <Pause className="w-4 h-4" />
@@ -180,7 +180,7 @@ export const AboutSection: React.FC = () => {
                     type="button"
                     onClick={toggleMute}
                     aria-label={isMuted ? 'Unmute brand video' : 'Mute brand video'}
-                    className="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-[#080F1C]/80 hover:bg-[#080F1C] text-white backdrop-blur-sm transition-colors cursor-pointer"
+                    className="inline-flex items-center justify-center w-11 h-11 rounded-lg bg-[#080F1C]/80 hover:bg-[#080F1C] text-white backdrop-blur-sm transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                   >
                     {isMuted ? (
                       <VolumeX className="w-4 h-4" />

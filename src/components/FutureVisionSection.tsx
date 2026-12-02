@@ -57,9 +57,9 @@ export const FutureVisionSection: React.FC = () => {
             </h2>
             <p className="mt-4 text-base sm:text-lg text-[#64748B] leading-relaxed">
               While SPLANJOX currently focuses on startup MVPs, custom web and
-              mobile software, and backend engineering, our long-term roadmap
-              explores new domains where practical technology can create lasting
-              value.
+              mobile software, backend engineering, and creative design, our
+              long-term roadmap explores new domains where practical technology
+              can create lasting value.
             </p>
           </div>
 
