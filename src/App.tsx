@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
+import { CompanyOverviewSection } from './components/CompanyOverviewSection';
+import { ExperienceStatsSection } from './components/ExperienceStatsSection';
 import { WhatWeDoSection } from './components/WhatWeDoSection';
-import { CreativeDesignSection } from './components/CreativeDesignSection';
+import { SelectedWorkSection } from './components/SelectedWorkSection';
 import { HowWeWorkSection } from './components/HowWeWorkSection';
 import { AboutSection } from './components/AboutSection';
 import { ContactSection } from './components/ContactSection';
@@ -34,13 +36,11 @@ export default function App() {
     scrollToSection('contact');
   };
 
-  const handleSelectDesignService = (serviceTitle?: string) => {
+  const handleDiscussProject = (projectType: string, subject: string) => {
     setContactPrefill((prev) => ({
       version: prev.version + 1,
-      projectType: 'Creative & Design',
-      message: serviceTitle
-        ? `Hello SPLANJOX,\n\nI would like to discuss ${serviceTitle} support for our brand or digital product.`
-        : `Hello SPLANJOX,\n\nI would like to discuss creative and design support for our project.`,
+      projectType,
+      message: `Hello SPLANJOX,\n\nI saw "${subject}" under Selected Work and would like to discuss a similar project.`,
     }));
     scrollToSection('contact');
   };
@@ -61,12 +61,16 @@ export default function App() {
       <main id="main-content" tabIndex={-1} className="flex-grow focus:outline-none">
         <HeroSection
           onStartProject={() => scrollToSection('contact')}
-          onExploreServices={() => scrollToSection('what-we-do')}
+          onExploreExperience={() => scrollToSection('experience')}
         />
+
+        <CompanyOverviewSection />
+
+        <ExperienceStatsSection />
 
         <WhatWeDoSection onSelectService={handleSelectService} />
 
-        <CreativeDesignSection onSelectDesignService={handleSelectDesignService} />
+        <SelectedWorkSection onDiscussProject={handleDiscussProject} />
 
         <HowWeWorkSection />
 

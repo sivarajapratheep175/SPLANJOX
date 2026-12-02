@@ -7,8 +7,9 @@ interface NavbarProps {
 
 const NAV_LINKS = [
   { label: 'Home', href: '#home' },
-  { label: 'What We Do', href: '#what-we-do' },
-  { label: 'Creative & Design', href: '#creative-design' },
+  { label: 'Services', href: '#what-we-do' },
+  { label: 'Experience', href: '#experience' },
+  { label: 'Process', href: '#how-we-work' },
   { label: 'About', href: '#about' },
   { label: 'Contact', href: '#contact' },
 ];
@@ -59,7 +60,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onStartProject }) => {
             </span>
           </a>
 
-          <nav aria-label="Primary Navigation" className="hidden md:flex items-center md:gap-5 lg:gap-7">
+          <nav
+            aria-label="Primary Navigation"
+            className="hidden md:flex items-center md:gap-4 lg:gap-6"
+          >
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
@@ -81,7 +85,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onStartProject }) => {
               onClick={onStartProject}
               className="px-4 py-2 rounded-lg bg-[#2563EB] hover:bg-[#3B82F6] text-white text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
-              Let&apos;s Talk
+              <span className="lg:hidden">Start a Project</span>
+              <span className="hidden lg:inline">Let&apos;s Discuss Your Project</span>
             </button>
           </div>
 
@@ -126,7 +131,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onStartProject }) => {
               }}
               className="w-full min-h-[44px] rounded-lg bg-[#2563EB] hover:bg-[#3B82F6] text-white text-sm font-semibold transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
-              Let&apos;s Talk
+              Let&apos;s Discuss Your Project
             </button>
           </div>
         </nav>

@@ -3,51 +3,51 @@ import { ArrowRight } from 'lucide-react';
 
 interface HeroSectionProps {
   onStartProject: () => void;
-  onExploreServices: () => void;
+  onExploreExperience: () => void;
 }
 
-const CORE_CAPABILITIES = [
+const CORE_PILLARS = [
   {
     step: '01',
-    title: 'Startup MVP & Product Development',
-    detail: 'From initial concept to launch-ready web and mobile products.',
+    title: 'Startup Digital Products',
+    detail: 'Helping founders turn early concepts into practical, launch-ready web and mobile MVPs.',
   },
   {
     step: '02',
-    title: 'Software & API Engineering',
-    detail: 'Reliable backend systems, databases, and scalable architecture.',
+    title: 'Software, AI & Technology Solutions',
+    detail: 'Reliable web applications, backend APIs, and intelligent workflow automation.',
   },
   {
     step: '03',
-    title: 'Creative & Brand Design',
-    detail: 'UI/UX interfaces, brand identity, and modern visual experiences.',
+    title: 'Creative & Brand Design Services',
+    detail: 'UI/UX interfaces, brand identity systems, logos, and campaign visuals.',
   },
 ];
 
 export const HeroSection: React.FC<HeroSectionProps> = ({
   onStartProject,
-  onExploreServices,
+  onExploreExperience,
 }) => {
   return (
     <section
       id="home"
       className="relative bg-[#080F1C] text-white border-b border-white/10"
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-32">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           <div className="lg:col-span-7 space-y-6 sm:space-y-7">
             <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.16em] text-[#3B82F6]">
-              Beyond Innovation. Building the Future.
+              Technology &amp; Creative Solutions · Sri Lanka
             </p>
 
-            <h1 className="text-3xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-tight text-white leading-[1.08]">
-              Turning Ideas Into Powerful Digital Solutions.
+            <h1 className="text-3xl sm:text-5xl lg:text-[3.4rem] font-bold tracking-tight text-white leading-[1.08]">
+              Beyond Innovation. Building the Future.
             </h1>
 
             <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
-              We help startups transform ideas into practical software solutions
-              through thoughtful design, modern engineering and reliable
-              technology.
+              SPLANJOX helps startups, entrepreneurs, and businesses transform
+              ideas into practical digital products, reliable software systems,
+              and thoughtful creative design.
             </p>
 
             <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3.5 sm:gap-4 pt-2">
@@ -56,16 +56,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 onClick={onStartProject}
                 className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-3.5 rounded-lg bg-[#2563EB] hover:bg-[#3B82F6] text-white text-sm font-semibold transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
-                Start a Project
+                Let&apos;s Discuss Your Project
                 <ArrowRight className="w-4 h-4" />
               </button>
 
               <button
                 type="button"
-                onClick={onExploreServices}
+                onClick={onExploreExperience}
                 className="inline-flex items-center justify-center min-h-[44px] px-6 py-3.5 rounded-lg border border-white/20 hover:border-white/40 bg-white/5 hover:bg-white/10 text-white text-sm font-semibold transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
-                Explore Services
+                Explore Selected Work
               </button>
             </div>
           </div>
@@ -87,13 +87,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     SPLANJOX
                   </div>
                   <div className="text-xs sm:text-sm text-slate-400">
-                    Startup Technology &amp; Software Solutions · Sri Lanka
+                    Technology &amp; Creative Solutions Company
                   </div>
                 </div>
               </div>
 
               <div className="space-y-3.5 sm:space-y-4">
-                {CORE_CAPABILITIES.map((item) => (
+                {CORE_PILLARS.map((item) => (
                   <div
                     key={item.step}
                     className="flex items-start gap-3.5 sm:gap-4 p-3.5 rounded-xl border border-white/5 bg-white/[0.02]"

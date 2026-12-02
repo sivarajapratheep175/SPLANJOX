@@ -9,16 +9,19 @@ import {
   Loader2,
   Mail,
   MapPin,
+  MessageCircle,
   Send,
 } from 'lucide-react';
 
 const PROJECT_TYPES = [
+  'Technology & Software',
   'Startup MVP',
   'Web Application',
   'Mobile Application',
   'Backend & API',
   'AI & Automation',
   'Creative & Design',
+  'Brand Identity & UI/UX',
   'Technical Consultation',
   'Other',
 ] as const;
@@ -36,6 +39,17 @@ interface FieldErrors {
   message?: string;
 }
 
+function getWhatsappUrl(): string | null {
+  const raw = import.meta.env.VITE_WHATSAPP_NUMBER as string | undefined;
+  if (!raw) return null;
+  const digits = raw.replace(/\D/g, '');
+  if (digits.length < 8) return null;
+  const prefill = encodeURIComponent(
+    "Hello SPLANJOX, I'd like to discuss a project."
+  );
+  return `https://wa.me/${digits}?text=${prefill}`;
+}
+
 export const ContactSection: React.FC<ContactSectionProps> = ({
   prefillVersion,
   initialProjectType,
@@ -43,7 +57,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
 }) => {
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
-  const [projectType, setProjectType] = useState<string>('Startup MVP');
+  const [projectType, setProjectType] = useState<string>('Technology & Software');
   const [message, setMessage] = useState('');
   const [websiteHoneypot, setWebsiteHoneypot] = useState('');
 
@@ -53,6 +67,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
   const [deliveryMode, setDeliveryMode] = useState<'email' | 'stored' | null>(null);
   const [showMailtoFallback, setShowMailtoFallback] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
+
+  const whatsappUrl = getWhatsappUrl();
 
   useEffect(() => {
     if (prefillVersion === 0) return;
@@ -178,28 +194,28 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
   return (
     <section
       id="contact"
-      className="bg-[#F8FAFC] text-[#080F1C] py-20 sm:py-28"
+      className="bg-white text-[#080F1C] py-20 sm:py-28"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           <div className="lg:col-span-5 space-y-8">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#2563EB] mb-3">
-                Contact
+                Contact &amp; Collaboration
               </p>
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#080F1C]">
-                Have an Idea? Let&apos;s Build It.
+                Let&apos;s Discuss Your Project.
               </h2>
               <p className="mt-4 text-base sm:text-lg text-[#64748B] leading-relaxed">
-                Tell us about the problem you&apos;re trying to solve. Let&apos;s
-                explore how technology can help.
+                Looking to build a startup product, automate a workflow, or
+                establish your brand design? Tell us about your goals.
               </p>
             </div>
 
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 space-y-5">
+            <div className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-5 sm:p-6 space-y-5">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="flex items-start gap-3.5 min-w-0">
-                  <div className="w-10 h-10 rounded-xl bg-[#F8FAFC] border border-slate-200 flex items-center justify-center text-[#2563EB] shrink-0">
+                  <div className="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-[#2563EB] shrink-0">
                     <Mail className="w-4 h-4" />
                   </div>
                   <div className="min-w-0">
@@ -218,7 +234,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-lg border border-slate-200 hover:border-slate-300 text-xs font-medium text-slate-600 hover:text-[#080F1C] transition-colors shrink-0 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:border-slate-300 text-xs font-medium text-slate-600 hover:text-[#080F1C] transition-colors shrink-0 cursor-pointer"
                   aria-label="Copy email address"
                 >
                   {copiedEmail ? (
@@ -235,8 +251,32 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                 </button>
               </div>
 
-              <div className="flex items-start gap-3.5 pt-4 border-t border-slate-100">
-                <div className="w-10 h-10 rounded-xl bg-[#F8FAFC] border border-slate-200 flex items-center justify-center text-[#2563EB] shrink-0">
+              {whatsappUrl && (
+                <div className="flex items-center justify-between gap-3 pt-4 border-t border-slate-200">
+                  <div className="flex items-start gap-3.5 min-w-0">
+                    <div className="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-emerald-600 shrink-0">
+                      <MessageCircle className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                        WhatsApp
+                      </p>
+                      <a
+                        href={whatsappUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#080F1C] hover:text-[#2563EB] transition-colors"
+                      >
+                        Chat on WhatsApp
+                        <ExternalLink className="w-3.5 h-3.5" />
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              <div className="flex items-start gap-3.5 pt-4 border-t border-slate-200">
+                <div className="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-[#2563EB] shrink-0">
                   <Globe className="w-4 h-4" />
                 </div>
                 <div className="min-w-0">
@@ -254,13 +294,13 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                 </div>
               </div>
 
-              <div className="flex items-start gap-3.5 pt-4 border-t border-slate-100">
-                <div className="w-10 h-10 rounded-xl bg-[#F8FAFC] border border-slate-200 flex items-center justify-center text-[#2563EB] shrink-0">
+              <div className="flex items-start gap-3.5 pt-4 border-t border-slate-200">
+                <div className="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-[#2563EB] shrink-0">
                   <MapPin className="w-4 h-4" />
                 </div>
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                    Base
+                    Location
                   </p>
                   <p className="text-sm font-semibold text-[#080F1C]">
                     Sri Lanka · Collaborating Globally
@@ -271,7 +311,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
           </div>
 
           <div className="lg:col-span-7">
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-8">
+            <div className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-5 sm:p-8">
               {status === 'success' ? (
                 <div className="py-8 space-y-5" role="status" aria-live="polite">
                   <div className="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center">
@@ -301,7 +341,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                     </button>
                     <a
                       href="mailto:sivarajapratheep175@gmail.com"
-                      className="inline-flex items-center min-h-[44px] px-4 py-2.5 rounded-lg border border-slate-200 hover:border-slate-300 text-sm font-semibold text-[#080F1C] transition-colors"
+                      className="inline-flex items-center min-h-[44px] px-4 py-2.5 rounded-lg bg-white border border-slate-200 hover:border-slate-300 text-sm font-semibold text-[#080F1C] transition-colors"
                     >
                       Email Directly
                     </a>
@@ -505,7 +545,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                       aria-required="true"
                       rows={5}
                       maxLength={4000}
-                      placeholder="Describe the problem you're solving, key features you need, or any timeline goals..."
+                      placeholder="Describe the problem you're solving, key features or design deliverables needed, and your timeline..."
                       value={message}
                       onChange={(e) => {
                         setMessage(e.target.value);

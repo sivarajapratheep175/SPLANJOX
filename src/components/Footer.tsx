@@ -7,8 +7,9 @@ interface FooterProps {
 
 const FOOTER_LINKS = [
   { label: 'Home', href: '#home' },
-  { label: 'What We Do', href: '#what-we-do' },
-  { label: 'Creative & Design', href: '#creative-design' },
+  { label: 'Services', href: '#what-we-do' },
+  { label: 'Selected Work', href: '#experience' },
+  { label: 'How We Work', href: '#how-we-work' },
   { label: 'About', href: '#about' },
   { label: 'Contact', href: '#contact' },
 ];

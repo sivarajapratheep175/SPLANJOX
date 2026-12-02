@@ -181,13 +181,13 @@ export const LegalModals: React.FC<LegalModalProps> = ({ type, onClose }) => {
               </div>
               <div>
                 <h4 className="text-sm font-bold text-[#080F1C] mb-1.5">
-                  3. Website Information &amp; Future Roadmap
+                  3. Website Information &amp; Project Descriptions
                 </h4>
                 <p>
-                  Sections describing long-term innovation areas (such as AI
-                  research, EdTech, FinTech, and smart devices) represent
-                  future areas of exploration rather than currently active
-                  commercial divisions.
+                  Project summaries and creative showcases on this website
+                  highlight representative startup collaborations and completed
+                  design work while respecting client confidentiality where
+                  required.
                 </p>
               </div>
               <div>

@@ -9,12 +9,14 @@ const PORT = Number(process.env.PORT) || 3000;
 const HOST = '0.0.0.0';
 
 const ALLOWED_PROJECT_TYPES = new Set([
+  'Technology & Software',
   'Startup MVP',
   'Web Application',
   'Mobile Application',
   'Backend & API',
   'AI & Automation',
   'Creative & Design',
+  'Brand Identity & UI/UX',
   'Technical Consultation',
   'Other',
 ]);

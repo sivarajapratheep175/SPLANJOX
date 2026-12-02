@@ -14,12 +14,14 @@ interface ApiResponse {
 }
 
 const ALLOWED_PROJECT_TYPES = new Set([
+  'Technology & Software',
   'Startup MVP',
   'Web Application',
   'Mobile Application',
   'Backend & API',
   'AI & Automation',
   'Creative & Design',
+  'Brand Identity & UI/UX',
   'Technical Consultation',
   'Other',
 ]);
