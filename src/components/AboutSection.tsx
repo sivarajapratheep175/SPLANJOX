@@ -128,14 +128,14 @@ export const AboutSection: React.FC = () => {
                     Sivaraja Pratheep
                   </h3>
                   <p className="text-sm font-medium text-[#2563EB]">
-                    Founder &amp; CEO
+                    Founder
                   </p>
                 </div>
               </div>
 
               <p className="text-sm text-[#64748B] leading-relaxed">
                 Leading product architecture, engineering execution, and
-                technical strategy at SPLANJOX—focused on building honest,
+                technical strategy at SPLANJOX-focused on building honest,
                 problem-first software solutions from Sri Lanka for global
                 utility.
               </p>
