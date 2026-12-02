@@ -100,8 +100,7 @@ export const Footer: React.FC<FooterProps> = ({
 
         <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-400">
           <p>
-            &copy; {new Date().getFullYear()} SPLANJOX. Founded by Sivaraja
-            Pratheep.
+            &copy; {new Date().getFullYear()} SPLANJOX.
           </p>
           <div className="flex items-center gap-6">
             <button
