@@ -59,14 +59,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 Explore Services
               </button>
 
-              <button
+              {/* <button
                 type="button"
                 onClick={onStartProject}
                 className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-3.5 rounded-lg bg-[#2563EB] hover:bg-[#3B82F6] text-white text-sm font-semibold transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 Start a Project
                 <ArrowRight className="w-4 h-4" />
-              </button>
+              </button> */}
             </div>
           </div>
 
