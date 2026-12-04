@@ -135,7 +135,7 @@ export const AboutSection: React.FC = () => {
 
               <p className="text-sm text-[#64748B] leading-relaxed">
                 Leading product architecture, engineering execution, and
-                technical strategy—focused on building honest, problem-first
+                technical strategy-focused on building honest, problem-first
                 software solutions from Sri Lanka for global utility.
               </p>
 
