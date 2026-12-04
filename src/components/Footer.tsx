@@ -158,7 +158,7 @@ export const Footer: React.FC<FooterProps> = ({
         </div>
 
         <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-400">
-          <p>&copy; {new Date().getFullYear()} SPLANJOX.</p>
+          <p>&copy; {new Date().getFullYear()} SPLANJOX</p>
           <div className="flex items-center gap-6">
             <button
               type="button"
