@@ -151,7 +151,7 @@ export const AboutSection: React.FC = () => {
               <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-slate-100">
                 <video
                   ref={videoRef}
-                  src="/assets/aistudio/gemini_generated_video_2029e522_ae7da353.mp4"
+                  src="/assets/aistudio/SPLANJOX.mp4"
                   className="w-full h-full object-cover"
                   muted={isMuted}
                   loop
