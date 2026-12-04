@@ -191,7 +191,7 @@ export const AboutSection: React.FC = () => {
               </div>
 
               <figcaption className="px-2 pt-3 pb-1 flex flex-wrap items-center justify-between gap-2 text-xs text-[#64748B]">
-                <span>SPLANJOX.</span>
+                <span>SPLANJOX</span>
               </figcaption>
             </figure>
           </div>
