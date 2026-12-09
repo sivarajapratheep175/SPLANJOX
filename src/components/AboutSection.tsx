@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 import {
   Compass,
   Linkedin,
@@ -6,27 +6,27 @@ import {
   Target,
   Telescope,
   User,
-} from 'lucide-react';
-import { OFFICIAL_FOUNDER_LINKEDIN_URL } from '../config/contactInfo';
+} from "lucide-react";
+import { OFFICIAL_FOUNDER_LINKEDIN_URL } from "../config/contactInfo";
 
 const PILLARS = [
   {
-    title: 'Purpose',
+    title: "Purpose",
     icon: Compass,
     statement:
-      'Technology should solve meaningful problems and create opportunities.',
+      "Technology should solve meaningful problems and create opportunities.",
   },
   {
-    title: 'Mission',
+    title: "Mission",
     icon: Target,
     statement:
-      'To transform real-world challenges into practical and accessible software solutions.',
+      "To transform real-world challenges into practical and accessible software solutions.",
   },
   {
-    title: 'Vision',
+    title: "Vision",
     icon: Telescope,
     statement:
-      'To build a globally recognised technology company through impactful products and innovation.',
+      "To build a globally recognised technology company through impactful products and innovation.",
   },
 ];
 
@@ -64,9 +64,7 @@ export const AboutSection: React.FC = () => {
                   <h3 className="text-base font-bold text-[#080F1C]">
                     Sivaraja Pratheep
                   </h3>
-                  <p className="text-sm font-medium text-[#2563EB]">
-                    Founder
-                  </p>
+                  <p className="text-sm font-medium text-[#2563EB]">Founder</p>
                 </div>
                 <a
                   href={OFFICIAL_FOUNDER_LINKEDIN_URL}
@@ -84,23 +82,23 @@ export const AboutSection: React.FC = () => {
 
           <div className="lg:col-span-7">
             <figure className="rounded-2xl border border-slate-200 bg-white p-2.5 sm:p-3 shadow-sm">
-              <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-[#080F1C] flex items-center justify-center p-8 text-center">
-                <div>
-                  <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.28em] text-[#93C5FD] mb-4">
-                    SPLANJOX
-                  </p>
-                  <p className="text-2xl sm:text-4xl font-bold tracking-tight text-white">
-                    Beyond Innovation.
-                  </p>
-                  <p className="mt-2 text-lg sm:text-2xl font-medium text-slate-300">
-                    Building the Future.
-                  </p>
-                </div>
+              <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-[#080F1C]">
+                <video
+                  controls
+                  playsInline
+                  preload="metadata"
+                  aria-label="SPLANJOX introduction video"
+                  className="h-full w-full object-contain"
+                >
+                  <source
+                    src="/assets/aistudio/SPLANJOX.mp4"
+                    type="video/mp4"
+                  />
+                  Your browser does not support embedded videos.
+                </video>
               </div>
 
-              <figcaption className="px-2 pt-3 pb-1 flex flex-wrap items-center justify-between gap-2 text-xs text-[#64748B]">
-                <span>SPLANJOX</span>
-              </figcaption>
+              <figcaption className="px-2 pt-3 pb-1 flex flex-wrap items-center justify-between gap-2 text-xs text-[#64748B]"></figcaption>
             </figure>
           </div>
         </div>

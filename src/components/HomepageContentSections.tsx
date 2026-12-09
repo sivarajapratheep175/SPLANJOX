@@ -1,14 +1,14 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { ArrowRight, CalendarDays, Quote } from 'lucide-react';
+import React, { useEffect, useRef, useState } from "react";
+import { ArrowRight, CalendarDays, Quote } from "lucide-react";
 import {
   COMPANY_UPDATES,
   TESTIMONIALS,
   VERIFIED_PARTNERS,
-} from '../data/homepageContent';
+} from "../data/homepageContent";
 
 function ScrollReveal({
   children,
-  className = '',
+  className = "",
   delay = 0,
 }: {
   children: React.ReactNode;
@@ -23,8 +23,8 @@ function ScrollReveal({
     if (!element) return;
 
     if (
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
-      typeof IntersectionObserver === 'undefined'
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      typeof IntersectionObserver === "undefined"
     ) {
       setIsVisible(true);
       return;
@@ -37,7 +37,7 @@ function ScrollReveal({
           observer.disconnect();
         }
       },
-      { threshold: 0.12, rootMargin: '0px 0px -24px 0px' }
+      { threshold: 0.12, rootMargin: "0px 0px -24px 0px" },
     );
 
     observer.observe(element);
@@ -48,7 +48,7 @@ function ScrollReveal({
     <div
       ref={elementRef}
       className={`homepage-scroll-reveal transition-all duration-700 ease-out motion-reduce:transition-none motion-reduce:opacity-100 motion-reduce:translate-y-0 ${
-        isVisible ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
+        isVisible ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
       } ${className}`}
       style={{ transitionDelay: `${delay}ms` }}
     >
@@ -97,7 +97,7 @@ function InfiniteMarquee<T extends { id: string }>({
 }: {
   items: readonly T[];
   label: string;
-  direction: 'left' | 'right';
+  direction: "left" | "right";
   speed: number;
   renderCard: (item: T) => React.ReactNode;
 }) {
@@ -125,15 +125,15 @@ function InfiniteMarquee<T extends { id: string }>({
 
     updateCopies();
 
-    if (typeof ResizeObserver !== 'undefined') {
+    if (typeof ResizeObserver !== "undefined") {
       const observer = new ResizeObserver(updateCopies);
       observer.observe(viewport);
       observer.observe(measure);
       return () => observer.disconnect();
     }
 
-    window.addEventListener('resize', updateCopies);
-    return () => window.removeEventListener('resize', updateCopies);
+    window.addEventListener("resize", updateCopies);
+    return () => window.removeEventListener("resize", updateCopies);
   }, [items.length, speed]);
 
   const renderItem = (item: T, key: string, copyIndex = 0) => (
@@ -167,7 +167,7 @@ function InfiniteMarquee<T extends { id: string }>({
       <div
         aria-hidden="true"
         className={`homepage-marquee-track homepage-marquee-track--${direction} ${
-          isMeasured ? '' : 'homepage-marquee-track--waiting'
+          isMeasured ? "" : "homepage-marquee-track--waiting"
         }`}
         style={{ animationDuration: `${animationDuration}s` }}
       >
@@ -178,9 +178,9 @@ function InfiniteMarquee<T extends { id: string }>({
                 renderItem(
                   item,
                   `group-${groupIndex}-${copyIndex}-${item.id}`,
-                  copyIndex
-                )
-              )
+                  copyIndex,
+                ),
+              ),
             )}
           </div>
         ))}
@@ -199,7 +199,7 @@ export const UserFeedbackSection: React.FC = () => (
       <SectionHeading
         label="WHAT PEOPLE SAY"
         title="Feedback That Matters."
-        description="Testimonials are placeholders until verified customer feedback is available."
+        description=""
         headingId="feedback-heading"
       />
 
@@ -249,9 +249,9 @@ export const UserFeedbackSection: React.FC = () => (
 );
 
 const CATEGORY_STYLES = {
-  NEW: 'bg-blue-50 text-blue-700',
-  UPDATE: 'bg-slate-100 text-slate-700',
-  'COMING SOON': 'bg-amber-50 text-amber-700',
+  NEW: "bg-blue-50 text-blue-700",
+  UPDATE: "bg-slate-100 text-slate-700",
+  "COMING SOON": "bg-amber-50 text-amber-700",
 } as const;
 
 export const LatestUpdatesSection: React.FC = () => {
@@ -290,11 +290,14 @@ export const LatestUpdatesSection: React.FC = () => {
                   <span className="inline-flex items-center gap-1.5 text-xs text-[#64748B]">
                     <CalendarDays aria-hidden="true" className="w-3.5 h-3.5" />
                     {update.publicationDate
-                      ? new Date(`${update.publicationDate}T00:00:00`).toLocaleDateString(
-                          'en',
-                          { day: 'numeric', month: 'short', year: 'numeric' }
-                        )
-                      : 'Date to be announced'}
+                      ? new Date(
+                          `${update.publicationDate}T00:00:00`,
+                        ).toLocaleDateString("en", {
+                          day: "numeric",
+                          month: "short",
+                          year: "numeric",
+                        })
+                      : "Date to be announced"}
                   </span>
                 </div>
 
@@ -323,11 +326,11 @@ export const LatestUpdatesSection: React.FC = () => {
               aria-controls="updates-list"
               className="inline-flex items-center gap-2 min-h-11 text-sm font-semibold text-[#2563EB] hover:text-[#080F1C] transition-colors"
             >
-              {showAll ? 'Show Fewer Updates' : 'View All Updates'}
+              {showAll ? "Show Fewer Updates" : "View All Updates"}
               <ArrowRight
                 aria-hidden="true"
                 className={`w-4 h-4 transition-transform ${
-                  showAll ? 'rotate-180' : ''
+                  showAll ? "rotate-180" : ""
                 }`}
               />
             </a>
@@ -377,9 +380,7 @@ export const OurPartnersSection: React.FC = () => {
                     {logo}
                   </a>
                 ) : (
-                  <div
-                    className="inline-flex rounded-lg p-2 opacity-70 transition-opacity hover:opacity-100"
-                  >
+                  <div className="inline-flex rounded-lg p-2 opacity-70 transition-opacity hover:opacity-100">
                     {logo}
                   </div>
                 )}
