@@ -1,14 +1,14 @@
-import React, { useEffect, useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import React, { useEffect, useState } from "react";
+import { Menu, X } from "lucide-react";
 
 interface NavbarProps {
   onStartProject: () => void;
 }
 
 const NAV_LINKS = [
-  { label: 'Services', href: '#what-we-do' },
-  { label: 'About', href: '#about' },
-  { label: 'Contact', href: '#contact' },
+  { label: "Services", href: "#what-we-do" },
+  { label: "About", href: "#about" },
+  { label: "Contact", href: "#contact" },
 ];
 
 export const Navbar: React.FC<NavbarProps> = ({ onStartProject }) => {
@@ -16,20 +16,20 @@ export const Navbar: React.FC<NavbarProps> = ({ onStartProject }) => {
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
+      if (event.key === "Escape") {
         setMobileMenuOpen(false);
       }
     };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
   const handleNavClick = (href: string) => {
     setMobileMenuOpen(false);
-    const id = href.replace('#', '');
+    const id = href.replace("#", "");
     const target = document.getElementById(id);
     if (target) {
-      target.scrollIntoView({ behavior: 'smooth' });
+      target.scrollIntoView({ behavior: "smooth" });
     }
   };
 
@@ -41,20 +41,15 @@ export const Navbar: React.FC<NavbarProps> = ({ onStartProject }) => {
             href="#home"
             onClick={(e) => {
               e.preventDefault();
-              handleNavClick('#home');
+              handleNavClick("#home");
             }}
             className="flex items-center gap-3 shrink-0 rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B82F6]"
           >
             <img
-              src="/assets/aistudio/SVG-preview_7aa9f648.png"
-              alt="SPLANJOX official S-symbol logo"
-              width={32}
-              height={32}
-              className="h-8 w-8 object-contain"
+              src="/assets/aistudio/Name.png"
+              alt="SPLANJOX"
+              className="h-8 w-auto max-w-[180px] object-contain"
             />
-            <span className="font-bold text-white tracking-wider text-base whitespace-nowrap">
-              SPLANJOX
-            </span>
           </a>
 
           <nav
@@ -92,9 +87,15 @@ export const Navbar: React.FC<NavbarProps> = ({ onStartProject }) => {
             className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg text-slate-200 hover:text-white hover:bg-white/10 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B82F6]"
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-navigation"
-            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-label={
+              mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"
+            }
           >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {mobileMenuOpen ? (
+              <X className="w-5 h-5" />
+            ) : (
+              <Menu className="w-5 h-5" />
+            )}
           </button>
         </div>
       </div>

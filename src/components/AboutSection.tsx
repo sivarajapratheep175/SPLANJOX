@@ -1,14 +1,10 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React from 'react';
 import {
   Compass,
   MapPin,
-  Pause,
-  Play,
   Target,
   Telescope,
   User,
-  Volume2,
-  VolumeX,
 } from 'lucide-react';
 
 const PILLARS = [
@@ -33,67 +29,6 @@ const PILLARS = [
 ];
 
 export const AboutSection: React.FC = () => {
-  const videoRef = useRef<HTMLVideoElement | null>(null);
-  const containerRef = useRef<HTMLDivElement | null>(null);
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [isMuted, setIsMuted] = useState(true);
-
-  useEffect(() => {
-    const videoEl = videoRef.current;
-    const containerEl = containerRef.current;
-    if (!videoEl || !containerEl) return;
-
-    const prefersReducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    ).matches;
-
-    if (prefersReducedMotion) {
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            videoEl
-              .play()
-              .then(() => setIsPlaying(true))
-              .catch(() => setIsPlaying(false));
-          } else {
-            videoEl.pause();
-            setIsPlaying(false);
-          }
-        }
-      },
-      { threshold: 0.35 }
-    );
-
-    observer.observe(containerEl);
-    return () => observer.disconnect();
-  }, []);
-
-  const togglePlay = () => {
-    const videoEl = videoRef.current;
-    if (!videoEl) return;
-    if (videoEl.paused) {
-      videoEl
-        .play()
-        .then(() => setIsPlaying(true))
-        .catch(() => setIsPlaying(false));
-    } else {
-      videoEl.pause();
-      setIsPlaying(false);
-    }
-  };
-
-  const toggleMute = () => {
-    const videoEl = videoRef.current;
-    if (!videoEl) return;
-    const nextMuted = !videoEl.muted;
-    videoEl.muted = nextMuted;
-    setIsMuted(nextMuted);
-  };
-
   return (
     <section
       id="about"
@@ -146,47 +81,19 @@ export const AboutSection: React.FC = () => {
             </div>
           </div>
 
-          <div className="lg:col-span-7" ref={containerRef}>
+          <div className="lg:col-span-7">
             <figure className="rounded-2xl border border-slate-200 bg-white p-2.5 sm:p-3 shadow-sm">
-              <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-slate-100">
-                <video
-                  ref={videoRef}
-                  src="/assets/aistudio/SPLANJOX.mp4"
-                  className="w-full h-full object-cover"
-                  muted={isMuted}
-                  loop
-                  playsInline
-                  preload="metadata"
-                  aria-label="SPLANJOX brand reveal video: Beyond Innovation. Building the Future."
-                  onPlay={() => setIsPlaying(true)}
-                  onPause={() => setIsPlaying(false)}
-                />
-
-                <div className="absolute bottom-3 right-3 flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={togglePlay}
-                    aria-label={isPlaying ? 'Pause brand video' : 'Play brand video'}
-                    className="inline-flex items-center justify-center w-11 h-11 rounded-lg bg-[#080F1C]/80 hover:bg-[#080F1C] text-white backdrop-blur-sm transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                  >
-                    {isPlaying ? (
-                      <Pause className="w-4 h-4" />
-                    ) : (
-                      <Play className="w-4 h-4" />
-                    )}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={toggleMute}
-                    aria-label={isMuted ? 'Unmute brand video' : 'Mute brand video'}
-                    className="inline-flex items-center justify-center w-11 h-11 rounded-lg bg-[#080F1C]/80 hover:bg-[#080F1C] text-white backdrop-blur-sm transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                  >
-                    {isMuted ? (
-                      <VolumeX className="w-4 h-4" />
-                    ) : (
-                      <Volume2 className="w-4 h-4" />
-                    )}
-                  </button>
+              <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-[#080F1C] flex items-center justify-center p-8 text-center">
+                <div>
+                  <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.28em] text-[#93C5FD] mb-4">
+                    SPLANJOX
+                  </p>
+                  <p className="text-2xl sm:text-4xl font-bold tracking-tight text-white">
+                    Beyond Innovation.
+                  </p>
+                  <p className="mt-2 text-lg sm:text-2xl font-medium text-slate-300">
+                    Building the Future.
+                  </p>
                 </div>
               </div>
 

@@ -1,11 +1,11 @@
-import React from 'react';
-import { Linkedin, Mail, MessageCircle } from 'lucide-react';
+import React from "react";
+import { Linkedin, Mail, MessageCircle } from "lucide-react";
 import {
   getLinkedinUrl,
   getWhatsappUrl,
   OFFICIAL_EMAIL,
   OFFICIAL_WEBSITE,
-} from '../config/contactLinks';
+} from "../config/contactLinks";
 
 interface FooterProps {
   onOpenPrivacy: () => void;
@@ -13,9 +13,9 @@ interface FooterProps {
 }
 
 const FOOTER_LINKS = [
-  { label: 'Services', href: '#what-we-do' },
-  { label: 'About', href: '#about' },
-  { label: 'Contact', href: '#contact' },
+  { label: "Services", href: "#what-we-do" },
+  { label: "About", href: "#about" },
+  { label: "Contact", href: "#contact" },
 ];
 
 export const Footer: React.FC<FooterProps> = ({
@@ -26,9 +26,9 @@ export const Footer: React.FC<FooterProps> = ({
   const linkedinUrl = getLinkedinUrl();
 
   const handleScroll = (href: string) => {
-    const el = document.getElementById(href.replace('#', ''));
+    const el = document.getElementById(href.replace("#", ""));
     if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
+      el.scrollIntoView({ behavior: "smooth" });
     }
   };
 
@@ -39,15 +39,10 @@ export const Footer: React.FC<FooterProps> = ({
           <div className="md:col-span-5 space-y-4">
             <div className="flex items-center gap-3">
               <img
-                src="/assets/aistudio/SVG-preview_7aa9f648.png"
-                alt="SPLANJOX official S-symbol logo"
-                width={32}
-                height={32}
-                className="h-8 w-8 object-contain"
+                src="/assets/aistudio/Name.png"
+                alt="SPLANJOX"
+                className="h-8 w-auto max-w-[180px] object-contain"
               />
-              <span className="font-bold text-white tracking-wider text-base">
-                SPLANJOX
-              </span>
             </div>
             <p className="text-sm text-slate-400 leading-relaxed max-w-sm">
               Beyond Innovation. Building the Future. Originating from Sri
@@ -108,7 +103,7 @@ export const Footer: React.FC<FooterProps> = ({
                     href="#contact"
                     onClick={(e) => {
                       e.preventDefault();
-                      handleScroll('#contact');
+                      handleScroll("#contact");
                     }}
                     className="inline-flex items-center gap-2 hover:text-white rounded transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B82F6]"
                   >
@@ -133,7 +128,7 @@ export const Footer: React.FC<FooterProps> = ({
                     href="#contact"
                     onClick={(e) => {
                       e.preventDefault();
-                      handleScroll('#contact');
+                      handleScroll("#contact");
                     }}
                     className="inline-flex items-center gap-2 hover:text-white rounded transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B82F6]"
                   >
@@ -150,7 +145,7 @@ export const Footer: React.FC<FooterProps> = ({
                   className="hover:text-slate-300 transition-colors"
                 >
                   splanjox.vercel.app
-                </a>{' '}
+                </a>{" "}
                 · Sri Lanka
               </li>
             </ul>
