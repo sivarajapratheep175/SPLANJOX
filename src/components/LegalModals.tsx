@@ -85,7 +85,7 @@ export const LegalModals: React.FC<LegalModalProps> = ({ type, onClose }) => {
                   : 'SPLANJOX Terms of Service'}
               </h3>
               <p className="text-xs text-[#64748B]">
-                Updated November 2026 · Website &amp; Client Inquiries
+                Updated December 2026 · Website &amp; Client Contact
               </p>
             </div>
           </div>
@@ -106,14 +106,13 @@ export const LegalModals: React.FC<LegalModalProps> = ({ type, onClose }) => {
             <>
               <div>
                 <h4 className="text-sm font-bold text-[#080F1C] mb-1.5">
-                  1. Information Collected via the Inquiry Form
+                  1. Contact Information
                 </h4>
                 <p>
-                  When you submit a project inquiry on splanjox.com, we
-                  collect only the fields you enter: your full name, email
-                  address, selected project type, and project description.
-                  Submissions are transmitted over HTTPS solely so SPLANJOX can
-                  review and reply to your inquiry.
+                  When you contact SPLANJOX through the email, phone, WhatsApp,
+                  or LinkedIn links on this site, we use the information you
+                  choose to share to respond to your inquiry. These services
+                  process information under their own privacy policies.
                 </p>
               </div>
               <div>
@@ -139,18 +138,19 @@ export const LegalModals: React.FC<LegalModalProps> = ({ type, onClose }) => {
               </div>
               <div>
                 <h4 className="text-sm font-bold text-[#080F1C] mb-1.5">
-                  4. Data Deletion Requests
+                  4. Contact and Data Requests
                 </h4>
                 <p>
-                  You may request access to or deletion of any inquiry data at
-                  any time by emailing{' '}
+                  To ask about information you have shared directly with
+                  SPLANJOX, email{' '}
                   <a
                     href={`mailto:${OFFICIAL_EMAIL}`}
                     className="text-[#2563EB] font-medium hover:underline break-all"
                   >
                     {OFFICIAL_EMAIL}
                   </a>
-                  .
+                  . For information handled by your email or social-media
+                  providers, contact those services directly.
                 </p>
               </div>
             </>

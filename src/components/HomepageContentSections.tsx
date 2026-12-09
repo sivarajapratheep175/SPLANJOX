@@ -268,7 +268,7 @@ export const LatestUpdatesSection: React.FC = () => {
         <SectionHeading
           label="LATEST UPDATES"
           title="What's New at SPLANJOX?"
-          description="The entries shown are placeholders; company announcements will be added when confirmed."
+          description=""
           headingId="updates-heading"
         />
 

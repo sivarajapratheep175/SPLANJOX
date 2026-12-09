@@ -52,9 +52,9 @@ export const Footer: React.FC<FooterProps> = ({
               />
             </div>
             <p className="text-sm text-slate-400 leading-relaxed max-w-sm">
-              Beyond Innovation. Building the Future. Originating from Sri
-              Lanka, building practical software and digital solutions for
-              startups and businesses.
+              Beyond Innovation. Building the Future. We create practical
+              software and digital solutions for startups and businesses from
+              Sri Lanka.
             </p>
           </div>
 
