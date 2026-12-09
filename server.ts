@@ -4,6 +4,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';
+import { OFFICIAL_EMAIL } from './src/config/contactInfo';
 
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = '0.0.0.0';
@@ -101,7 +102,7 @@ async function sendViaResend(inquiry: ContactInquiry): Promise<{ sent: boolean; 
   }
 
   const fromEmail = process.env.CONTACT_FROM_EMAIL?.trim() || 'SPLANJOX Website <onboarding@resend.dev>';
-  const toEmail = process.env.CONTACT_TO_EMAIL?.trim() || 'sivarajapratheep175@gmail.com';
+  const toEmail = process.env.CONTACT_TO_EMAIL?.trim() || OFFICIAL_EMAIL;
 
   const textBody = [
     'New project inquiry via SPLANJOX website',
@@ -158,7 +159,7 @@ async function startServer(): Promise<void> {
     if (!checkRateLimit(ip)) {
       res.status(429).json({
         ok: false,
-        message: 'Too many inquiries sent recently. Please wait 15 minutes or email sivarajapratheep175@gmail.com directly.',
+        message: `Too many inquiries sent recently. Please wait 15 minutes or email ${OFFICIAL_EMAIL} directly.`,
       });
       return;
     }
@@ -221,7 +222,7 @@ async function startServer(): Promise<void> {
       console.error('Failed to persist inquiry:', err);
       res.status(500).json({
         ok: false,
-        message: 'Unable to record your inquiry right now. Please email sivarajapratheep175@gmail.com directly.',
+        message: `Unable to record your inquiry right now. Please email ${OFFICIAL_EMAIL} directly.`,
       });
       return;
     }
@@ -235,7 +236,7 @@ async function startServer(): Promise<void> {
             ok: false,
             inquiryId: inquiry.id,
             message:
-              'Your inquiry was saved on the server, but email forwarding failed. Please write directly to sivarajapratheep175@gmail.com.',
+              `Your inquiry was saved on the server, but email forwarding failed. Please write directly to ${OFFICIAL_EMAIL}.`,
           });
           return;
         }
@@ -253,7 +254,7 @@ async function startServer(): Promise<void> {
           ok: false,
           inquiryId: inquiry.id,
           message:
-            'Your inquiry was saved on the server, but email forwarding encountered a network error. Please write directly to sivarajapratheep175@gmail.com.',
+            `Your inquiry was saved on the server, but email forwarding encountered a network error. Please write directly to ${OFFICIAL_EMAIL}.`,
         });
         return;
       }
@@ -264,7 +265,7 @@ async function startServer(): Promise<void> {
       inquiryId: inquiry.id,
       deliveryMode: 'stored',
       message:
-        'Your inquiry has been recorded by the SPLANJOX server. Automated email relay is not configured yet—for urgent requests, please also email sivarajapratheep175@gmail.com.',
+        `Your inquiry has been recorded by the SPLANJOX server. Automated email relay is not configured yet—for urgent requests, please also email ${OFFICIAL_EMAIL}.`,
     });
   });
 

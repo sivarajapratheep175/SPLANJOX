@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { FileText, ShieldCheck, X } from 'lucide-react';
+import { OFFICIAL_EMAIL } from '../config/contactLinks';
 
 interface LegalModalProps {
   type: 'privacy' | 'terms' | null;
@@ -108,7 +109,7 @@ export const LegalModals: React.FC<LegalModalProps> = ({ type, onClose }) => {
                   1. Information Collected via the Inquiry Form
                 </h4>
                 <p>
-                  When you submit a project inquiry on splanjox.vercel.app, we
+                  When you submit a project inquiry on splanjox.com, we
                   collect only the fields you enter: your full name, email
                   address, selected project type, and project description.
                   Submissions are transmitted over HTTPS solely so SPLANJOX can
@@ -144,10 +145,10 @@ export const LegalModals: React.FC<LegalModalProps> = ({ type, onClose }) => {
                   You may request access to or deletion of any inquiry data at
                   any time by emailing{' '}
                   <a
-                    href="mailto:sivarajapratheep175@gmail.com"
+                    href={`mailto:${OFFICIAL_EMAIL}`}
                     className="text-[#2563EB] font-medium hover:underline break-all"
                   >
-                    sivarajapratheep175@gmail.com
+                    {OFFICIAL_EMAIL}
                   </a>
                   .
                 </p>
@@ -197,10 +198,10 @@ export const LegalModals: React.FC<LegalModalProps> = ({ type, onClose }) => {
                   Questions regarding these terms or active client engagements
                   can be sent directly to{' '}
                   <a
-                    href="mailto:sivarajapratheep175@gmail.com"
+                    href={`mailto:${OFFICIAL_EMAIL}`}
                     className="text-[#2563EB] font-medium hover:underline break-all"
                   >
-                    sivarajapratheep175@gmail.com
+                    {OFFICIAL_EMAIL}
                   </a>
                   .
                 </p>

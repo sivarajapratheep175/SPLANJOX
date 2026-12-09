@@ -1,27 +1,23 @@
 import React, { useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
+import { CoreCapabilitiesSection } from './components/CoreCapabilitiesSection';
+import { SelectedProjectsSection } from './components/SelectedProjectsSection';
 import { ExperienceStatsSection } from './components/ExperienceStatsSection';
 import { WhatWeDoSection } from './components/WhatWeDoSection';
 import { HowWeWorkSection } from './components/HowWeWorkSection';
 import { AboutSection } from './components/AboutSection';
 import {
   LatestUpdatesSection,
-  OurPartnersSection,
   UserFeedbackSection,
 } from './components/HomepageContentSections';
-import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { LegalModals } from './components/LegalModals';
 import { ScrollProgressBar } from './components/ScrollProgressBar';
+import { OFFICIAL_EMAIL } from './config/contactInfo';
 
 export default function App() {
   const [legalModalType, setLegalModalType] = useState<'privacy' | 'terms' | null>(null);
-  const [contactPrefill, setContactPrefill] = useState<{
-    version: number;
-    projectType?: string;
-    message?: string;
-  }>({ version: 0 });
 
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
@@ -31,12 +27,9 @@ export default function App() {
   };
 
   const handleSelectService = (projectType: string, serviceTitle: string) => {
-    setContactPrefill((prev) => ({
-      version: prev.version + 1,
-      projectType,
-      message: `Hello SPLANJOX,\n\nI would like to discuss ${serviceTitle} for our project.`,
-    }));
-    scrollToSection('contact');
+    const subject = `Project enquiry: ${serviceTitle}`;
+    const body = `Hello SPLANJOX,\n\nI would like to discuss ${serviceTitle} for our project.\nProject type: ${projectType}`;
+    window.location.href = `mailto:${OFFICIAL_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
 
   return (
@@ -50,13 +43,17 @@ export default function App() {
 
       <ScrollProgressBar />
 
-      <Navbar onStartProject={() => scrollToSection('contact')} />
+      <Navbar />
 
       <main id="main-content" tabIndex={-1} className="flex-grow focus:outline-none">
         <HeroSection
           onStartProject={() => scrollToSection('contact')}
-          onExploreServices={() => scrollToSection('what-we-do')}
+          onExploreOurWork={() => scrollToSection('projects')}
         />
+
+        <CoreCapabilitiesSection />
+
+        <SelectedProjectsSection />
 
         <ExperienceStatsSection />
 
@@ -64,19 +61,11 @@ export default function App() {
 
         <HowWeWorkSection />
 
-        <AboutSection />
-
         <UserFeedbackSection />
 
         <LatestUpdatesSection />
 
-        <OurPartnersSection />
-
-        <ContactSection
-          prefillVersion={contactPrefill.version}
-          initialProjectType={contactPrefill.projectType}
-          initialMessage={contactPrefill.message}
-        />
+        <AboutSection />
       </main>
 
       <Footer

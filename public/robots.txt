@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://splanjox.vercel.app/sitemap.xml
+Sitemap: https://splanjox.com/sitemap.xml

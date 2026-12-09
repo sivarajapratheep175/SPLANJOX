@@ -1,9 +1,11 @@
 import React from "react";
-import { Linkedin, Mail, MessageCircle } from "lucide-react";
+import { Linkedin, Mail, MessageCircle, Phone } from "lucide-react";
 import {
   getLinkedinUrl,
   getWhatsappUrl,
   OFFICIAL_EMAIL,
+  OFFICIAL_PHONE_DISPLAY,
+  OFFICIAL_PHONE_NUMBER,
   OFFICIAL_WEBSITE,
 } from "../config/contactLinks";
 
@@ -13,7 +15,9 @@ interface FooterProps {
 }
 
 const FOOTER_LINKS = [
+  { label: "Home", href: "#home" },
   { label: "Services", href: "#what-we-do" },
+  { label: "Projects", href: "#projects" },
   { label: "About", href: "#about" },
   { label: "Contact", href: "#contact" },
 ];
@@ -33,7 +37,10 @@ export const Footer: React.FC<FooterProps> = ({
   };
 
   return (
-    <footer className="bg-[#080F1C] text-slate-300 border-t border-white/10">
+    <footer
+      id="contact"
+      className="bg-[#080F1C] text-slate-300 border-t border-white/10"
+    >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
           <div className="md:col-span-5 space-y-4">
@@ -87,8 +94,8 @@ export const Footer: React.FC<FooterProps> = ({
                   <span>{OFFICIAL_EMAIL}</span>
                 </a>
               </li>
-              <li>
-                {whatsappUrl ? (
+              {whatsappUrl && (
+                <li>
                   <a
                     href={whatsappUrl}
                     target="_blank"
@@ -98,22 +105,19 @@ export const Footer: React.FC<FooterProps> = ({
                     <MessageCircle className="w-4 h-4 text-emerald-400 shrink-0" />
                     <span>WhatsApp</span>
                   </a>
-                ) : (
-                  <a
-                    href="#contact"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      handleScroll("#contact");
-                    }}
-                    className="inline-flex items-center gap-2 hover:text-white rounded transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B82F6]"
-                  >
-                    <MessageCircle className="w-4 h-4 text-emerald-400 shrink-0" />
-                    <span>WhatsApp (via Contact)</span>
-                  </a>
-                )}
-              </li>
+                </li>
+              )}
               <li>
-                {linkedinUrl ? (
+                <a
+                  href={`tel:+${OFFICIAL_PHONE_NUMBER}`}
+                  className="inline-flex items-center gap-2 hover:text-white rounded transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B82F6]"
+                >
+                  <Phone className="w-4 h-4 text-[#3B82F6] shrink-0" />
+                  <span>{OFFICIAL_PHONE_DISPLAY}</span>
+                </a>
+              </li>
+              {linkedinUrl && (
+                <li>
                   <a
                     href={linkedinUrl}
                     target="_blank"
@@ -123,20 +127,8 @@ export const Footer: React.FC<FooterProps> = ({
                     <Linkedin className="w-4 h-4 text-[#3B82F6] shrink-0" />
                     <span>LinkedIn</span>
                   </a>
-                ) : (
-                  <a
-                    href="#contact"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      handleScroll("#contact");
-                    }}
-                    className="inline-flex items-center gap-2 hover:text-white rounded transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B82F6]"
-                  >
-                    <Linkedin className="w-4 h-4 text-[#3B82F6] shrink-0" />
-                    <span>LinkedIn (via Contact)</span>
-                  </a>
-                )}
-              </li>
+                </li>
+              )}
               <li className="pt-1 text-xs text-slate-500">
                 <a
                   href={OFFICIAL_WEBSITE}
@@ -144,7 +136,7 @@ export const Footer: React.FC<FooterProps> = ({
                   rel="noopener noreferrer"
                   className="hover:text-slate-300 transition-colors"
                 >
-                  splanjox.vercel.app
+                  splanjox.com
                 </a>{" "}
                 · Sri Lanka
               </li>

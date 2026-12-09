@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto';
+import { OFFICIAL_EMAIL } from '../src/config/contactInfo';
 
 interface ApiRequest {
   method?: string;
@@ -100,7 +101,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     res.status(429).json({
       ok: false,
       message:
-        'Too many inquiries sent recently. Please wait 15 minutes or email sivarajapratheep175@gmail.com directly.',
+        `Too many inquiries sent recently. Please wait 15 minutes or email ${OFFICIAL_EMAIL} directly.`,
     });
     return;
   }
@@ -150,7 +151,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
       ok: false,
       emailNotConfigured: true,
       message:
-        'Automated email delivery is not configured on the server yet. Please use the direct email option below or write to sivarajapratheep175@gmail.com.',
+        `Automated email delivery is not configured on the server yet. Please use the direct email option below or write to ${OFFICIAL_EMAIL}.`,
     });
     return;
   }
@@ -160,7 +161,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
   const fromEmail =
     process.env.CONTACT_FROM_EMAIL?.trim() || 'SPLANJOX Website <onboarding@resend.dev>';
   const toEmail =
-    process.env.CONTACT_TO_EMAIL?.trim() || 'sivarajapratheep175@gmail.com';
+    process.env.CONTACT_TO_EMAIL?.trim() || OFFICIAL_EMAIL;
 
   const textBody = [
     'New project inquiry via SPLANJOX website',
@@ -198,7 +199,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
         ok: false,
         inquiryId,
         message:
-          'Email forwarding encountered a provider error. Please send your inquiry directly to sivarajapratheep175@gmail.com.',
+          `Email forwarding encountered a provider error. Please send your inquiry directly to ${OFFICIAL_EMAIL}.`,
       });
       return;
     }
@@ -215,7 +216,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
       ok: false,
       inquiryId,
       message:
-        'Network error while forwarding your inquiry. Please email sivarajapratheep175@gmail.com directly.',
+        `Network error while forwarding your inquiry. Please email ${OFFICIAL_EMAIL} directly.`,
     });
   }
 }

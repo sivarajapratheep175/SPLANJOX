@@ -1,11 +1,13 @@
 import React from 'react';
 import {
   Compass,
+  Linkedin,
   MapPin,
   Target,
   Telescope,
   User,
 } from 'lucide-react';
+import { OFFICIAL_FOUNDER_LINKEDIN_URL } from '../config/contactInfo';
 
 const PILLARS = [
   {
@@ -54,11 +56,11 @@ export const AboutSection: React.FC = () => {
             </p>
 
             <div className="rounded-2xl border border-slate-200 bg-white p-6 space-y-4">
-              <div className="flex items-center gap-4">
+              <div className="flex items-center justify-between gap-4">
                 <div className="w-12 h-12 rounded-xl bg-[#080F1C] text-white flex items-center justify-center shrink-0">
                   <User className="w-5 h-5" />
                 </div>
-                <div>
+                <div className="min-w-0 flex-1">
                   <h3 className="text-base font-bold text-[#080F1C]">
                     Sivaraja Pratheep
                   </h3>
@@ -66,17 +68,16 @@ export const AboutSection: React.FC = () => {
                     Founder
                   </p>
                 </div>
-              </div>
-
-              <p className="text-sm text-[#64748B] leading-relaxed">
-                Leading product architecture, engineering execution, and
-                technical strategy-focused on building honest, problem-first
-                software solutions from Sri Lanka for global utility.
-              </p>
-
-              <div className="pt-2 border-t border-slate-100 flex items-center gap-2 text-xs font-medium text-slate-600">
-                <MapPin className="w-3.5 h-3.5 text-[#2563EB] shrink-0" />
-                <span>Originating in Sri Lanka · Built for Global Scale</span>
+                <a
+                  href={OFFICIAL_FOUNDER_LINKEDIN_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="View Sivaraja Pratheep's LinkedIn profile"
+                  title="LinkedIn profile"
+                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-[#0A66C2] transition-colors hover:border-blue-200 hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
+                >
+                  <Linkedin aria-hidden="true" className="w-5 h-5" />
+                </a>
               </div>
             </div>
           </div>

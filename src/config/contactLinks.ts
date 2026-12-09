@@ -1,9 +1,19 @@
-export const OFFICIAL_EMAIL = 'sivarajapratheep175@gmail.com';
-export const OFFICIAL_WEBSITE = 'https://splanjox.vercel.app/';
+import {
+  OFFICIAL_LINKEDIN_URL,
+  OFFICIAL_PHONE_NUMBER,
+} from './contactInfo';
+
+export {
+  OFFICIAL_EMAIL,
+  OFFICIAL_PHONE_DISPLAY,
+  OFFICIAL_PHONE_NUMBER,
+  OFFICIAL_WEBSITE,
+} from './contactInfo';
 
 export function getWhatsappUrl(): string | null {
-  const raw = import.meta.env.VITE_WHATSAPP_NUMBER as string | undefined;
-  if (!raw) return null;
+  const raw =
+    (import.meta.env.VITE_WHATSAPP_NUMBER as string | undefined)?.trim() ||
+    OFFICIAL_PHONE_NUMBER;
   const digits = raw.replace(/\D/g, '');
   if (digits.length < 8) return null;
   const prefill = encodeURIComponent(
@@ -13,8 +23,9 @@ export function getWhatsappUrl(): string | null {
 }
 
 export function getLinkedinUrl(): string | null {
-  const raw = (import.meta.env.VITE_LINKEDIN_URL as string | undefined)?.trim();
-  if (!raw) return null;
+  const raw =
+    (import.meta.env.VITE_LINKEDIN_URL as string | undefined)?.trim() ||
+    OFFICIAL_LINKEDIN_URL;
   if (!/^https:\/\/(www\.)?linkedin\.com\//i.test(raw)) return null;
   return raw;
 }

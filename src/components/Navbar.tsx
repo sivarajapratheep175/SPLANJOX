@@ -1,17 +1,15 @@
 import React, { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 
-interface NavbarProps {
-  onStartProject: () => void;
-}
-
 const NAV_LINKS = [
+  { label: "Home", href: "#home" },
   { label: "Services", href: "#what-we-do" },
+  { label: "Projects", href: "#projects" },
   { label: "About", href: "#about" },
   { label: "Contact", href: "#contact" },
 ];
 
-export const Navbar: React.FC<NavbarProps> = ({ onStartProject }) => {
+export const Navbar: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -71,16 +69,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onStartProject }) => {
             ))}
           </nav>
 
-          <div className="hidden md:flex items-center shrink-0">
-            <button
-              type="button"
-              onClick={onStartProject}
-              className="px-4 py-2 rounded-lg bg-[#2563EB] hover:bg-[#3B82F6] text-white text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-            >
-              Start a Project
-            </button>
-          </div>
-
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
@@ -119,18 +107,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onStartProject }) => {
               {link.label}
             </a>
           ))}
-          <div className="pt-2">
-            <button
-              type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                onStartProject();
-              }}
-              className="w-full min-h-[44px] rounded-lg bg-[#2563EB] hover:bg-[#3B82F6] text-white text-sm font-semibold transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-            >
-              Start a Project
-            </button>
-          </div>
         </nav>
       )}
     </header>

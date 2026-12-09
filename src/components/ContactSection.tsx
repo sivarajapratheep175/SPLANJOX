@@ -16,6 +16,8 @@ import {
   getLinkedinUrl,
   getWhatsappUrl,
   OFFICIAL_EMAIL,
+  OFFICIAL_PHONE_DISPLAY,
+  OFFICIAL_PHONE_NUMBER,
 } from '../config/contactLinks';
 
 const PROJECT_TYPES = [
@@ -119,7 +121,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
       'Message:',
       message.trim(),
     ].join('\n');
-    return `mailto:sivarajapratheep175@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    return `mailto:${OFFICIAL_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
 
   const handleCopyEmail = async () => {
@@ -173,7 +175,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
         setShowMailtoFallback(response.status >= 500 || Boolean(data?.emailNotConfigured));
         setServerFeedback(
           data?.message ||
-            'Unable to deliver your inquiry automatically right now. You can open a pre-filled email below or write to sivarajapratheep175@gmail.com.'
+            `Unable to deliver your inquiry automatically right now. You can open a pre-filled email below or write to ${OFFICIAL_EMAIL}.`
         );
         return;
       }
@@ -191,7 +193,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
       setStatus('error');
       setShowMailtoFallback(true);
       setServerFeedback(
-        'Network error while reaching the server. You can open your pre-filled message in your email app below or write directly to sivarajapratheep175@gmail.com.'
+        `Network error while reaching the server. You can open your pre-filled message in your email app below or write directly to ${OFFICIAL_EMAIL}.`
       );
     }
   };
@@ -209,7 +211,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                 Contact &amp; Collaboration
               </p>
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#080F1C]">
-                Let&apos;s Discuss Your Project.
+                Let&apos;s Build Something Together.
               </h2>
               <p className="mt-4 text-base sm:text-lg text-[#64748B] leading-relaxed">
                 Looking to build a startup product, automate a workflow, or
@@ -265,23 +267,30 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                     WhatsApp
                   </p>
                   {whatsappUrl ? (
-                    <a
-                      href={whatsappUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#080F1C] hover:text-[#2563EB] transition-colors"
-                    >
-                      Chat on WhatsApp
-                      <ExternalLink className="w-3.5 h-3.5" />
-                    </a>
+                    <div className="flex flex-col items-start gap-1">
+                      <a
+                        href={whatsappUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#080F1C] hover:text-[#2563EB] transition-colors"
+                      >
+                        Chat on WhatsApp
+                        <ExternalLink className="w-3.5 h-3.5" />
+                      </a>
+                      <a
+                        href={`tel:+${OFFICIAL_PHONE_NUMBER}`}
+                        className="text-sm font-semibold text-[#080F1C] hover:text-[#2563EB] transition-colors"
+                      >
+                        {OFFICIAL_PHONE_DISPLAY}
+                      </a>
+                    </div>
                   ) : (
-                    <button
-                      type="button"
-                      onClick={() => handleRequestChannel('WhatsApp')}
-                      className="text-sm font-semibold text-[#080F1C] hover:text-[#2563EB] transition-colors cursor-pointer text-left"
+                    <a
+                      href={`tel:+${OFFICIAL_PHONE_NUMBER}`}
+                      className="text-sm font-semibold text-[#080F1C] hover:text-[#2563EB] transition-colors"
                     >
-                      Request WhatsApp contact
-                    </button>
+                      {OFFICIAL_PHONE_DISPLAY}
+                    </a>
                   )}
                 </div>
               </div>
@@ -362,7 +371,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                       Send Another Inquiry
                     </button>
                     <a
-                      href="mailto:sivarajapratheep175@gmail.com"
+                      href={`mailto:${OFFICIAL_EMAIL}`}
                       className="inline-flex items-center min-h-[44px] px-4 py-2.5 rounded-lg bg-white border border-slate-200 hover:border-slate-300 text-sm font-semibold text-[#080F1C] transition-colors"
                     >
                       Email Directly
