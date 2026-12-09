@@ -5,6 +5,11 @@ import { ExperienceStatsSection } from './components/ExperienceStatsSection';
 import { WhatWeDoSection } from './components/WhatWeDoSection';
 import { HowWeWorkSection } from './components/HowWeWorkSection';
 import { AboutSection } from './components/AboutSection';
+import {
+  LatestUpdatesSection,
+  OurPartnersSection,
+  UserFeedbackSection,
+} from './components/HomepageContentSections';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { LegalModals } from './components/LegalModals';
@@ -60,6 +65,12 @@ export default function App() {
         <HowWeWorkSection />
 
         <AboutSection />
+
+        <UserFeedbackSection />
+
+        <LatestUpdatesSection />
+
+        <OurPartnersSection />
 
         <ContactSection
           prefillVersion={contactPrefill.version}

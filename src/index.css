@@ -41,3 +41,116 @@
     outline-offset: 2px;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .homepage-scroll-reveal,
+  .homepage-interactive-card,
+  .homepage-partner-logo {
+    transition-duration: 0s;
+  }
+
+  .homepage-scroll-reveal,
+  .homepage-interactive-card {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.homepage-marquee {
+  overflow: hidden;
+}
+
+.homepage-marquee-measure,
+.homepage-marquee-group {
+  display: flex;
+  width: max-content;
+  align-items: stretch;
+  gap: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+.homepage-marquee-measure {
+  position: absolute;
+  top: 0;
+  left: -100000px;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.homepage-marquee-group {
+  flex: none;
+}
+
+.homepage-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.homepage-marquee-track--left {
+  animation-name: homepage-marquee-left;
+}
+
+.homepage-marquee-track--right {
+  animation-name: homepage-marquee-right;
+}
+
+.homepage-marquee-track--waiting {
+  animation-play-state: paused;
+}
+
+.homepage-marquee-section:hover .homepage-marquee-track,
+.homepage-marquee-section:focus-within .homepage-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes homepage-marquee-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes homepage-marquee-right {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .homepage-marquee {
+    overflow: visible;
+  }
+
+  .homepage-marquee-track {
+    display: block;
+    width: 100%;
+    transform: none;
+    will-change: auto;
+    animation: none;
+  }
+
+  .homepage-marquee-group {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: 1.5rem;
+    padding-right: 0;
+  }
+
+  .homepage-marquee-group + .homepage-marquee-group,
+  .homepage-marquee-item:not([data-marquee-copy='0']) {
+    display: none;
+  }
+
+  .homepage-marquee-card {
+    width: 100%;
+  }
+}
