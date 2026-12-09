@@ -1,5 +1,5 @@
 import React from "react";
-import { Linkedin, Mail, MessageCircle, Phone } from "lucide-react";
+import { Globe, Linkedin, Mail, MessageCircle, Phone } from "lucide-react";
 import {
   getLinkedinUrl,
   getWhatsappUrl,
@@ -118,16 +118,16 @@ export const Footer: React.FC = () => {
                   </a>
                 </li>
               )}
-              <li className="pt-1 text-xs text-slate-500">
+              <li>
                 <a
                   href={OFFICIAL_WEBSITE}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-slate-300 transition-colors"
+                  className="inline-flex items-center gap-2 hover:text-white rounded transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B82F6]"
                 >
-                  splanjox.com
-                </a>{" "}
-                · Sri Lanka
+                  <Globe className="w-4 h-4 text-[#3B82F6] shrink-0" />
+                  <span>splanjox.com</span>
+                </a>
               </li>
             </ul>
           </div>
