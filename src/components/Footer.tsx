@@ -9,11 +9,6 @@ import {
   OFFICIAL_WEBSITE,
 } from "../config/contactLinks";
 
-interface FooterProps {
-  onOpenPrivacy: () => void;
-  onOpenTerms: () => void;
-}
-
 const FOOTER_LINKS = [
   { label: "Home", href: "#home" },
   { label: "Services", href: "#what-we-do" },
@@ -22,19 +17,10 @@ const FOOTER_LINKS = [
   { label: "Contact", href: "#contact" },
 ];
 
-export const Footer: React.FC<FooterProps> = ({
-  onOpenPrivacy,
-  onOpenTerms,
-}) => {
+export const Footer: React.FC = () => {
   const whatsappUrl = getWhatsappUrl();
   const linkedinUrl = getLinkedinUrl();
-
-  const handleScroll = (href: string) => {
-    const el = document.getElementById(href.replace("#", ""));
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth" });
-    }
-  };
+  const isHomePage = window.location.pathname === "/";
 
   return (
     <footer
@@ -66,10 +52,13 @@ export const Footer: React.FC<FooterProps> = ({
               {FOOTER_LINKS.map((link) => (
                 <li key={link.href}>
                   <a
-                    href={link.href}
+                    href={isHomePage ? link.href : `/${link.href}`}
                     onClick={(e) => {
-                      e.preventDefault();
-                      handleScroll(link.href);
+                      const el = document.getElementById(link.href.slice(1));
+                      if (el) {
+                        e.preventDefault();
+                        el.scrollIntoView({ behavior: "smooth" });
+                      }
                     }}
                     className="inline-block py-0.5 text-sm text-slate-400 hover:text-white rounded transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B82F6]"
                   >
@@ -146,22 +135,20 @@ export const Footer: React.FC<FooterProps> = ({
 
         <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-400">
           <p>&copy; {new Date().getFullYear()} SPLANJOX</p>
-          <div className="flex items-center gap-6">
-            <button
-              type="button"
-              onClick={onOpenPrivacy}
-              className="py-1 hover:text-white rounded transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B82F6]"
+          <nav aria-label="Legal" className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <a
+              href="/privacy-policy"
+              className="py-1 hover:text-white rounded transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B82F6]"
             >
               Privacy Policy
-            </button>
-            <button
-              type="button"
-              onClick={onOpenTerms}
-              className="py-1 hover:text-white rounded transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B82F6]"
+            </a>
+            <a
+              href="/terms-and-conditions"
+              className="py-1 hover:text-white rounded transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B82F6]"
             >
-              Terms of Service
-            </button>
-          </div>
+              Terms &amp; Conditions
+            </a>
+          </nav>
         </div>
       </div>
     </footer>

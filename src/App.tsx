@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { CoreCapabilitiesSection } from './components/CoreCapabilitiesSection';
@@ -12,12 +12,20 @@ import {
   UserFeedbackSection,
 } from './components/HomepageContentSections';
 import { Footer } from './components/Footer';
-import { LegalModals } from './components/LegalModals';
+import { LegalPage } from './components/LegalPage';
 import { ScrollProgressBar } from './components/ScrollProgressBar';
 import { OFFICIAL_EMAIL } from './config/contactInfo';
 
 export default function App() {
-  const [legalModalType, setLegalModalType] = useState<'privacy' | 'terms' | null>(null);
+  const path = window.location.pathname.replace(/\/+$/, '') || '/';
+
+  if (path === '/privacy-policy') {
+    return <LegalPage type="privacy" />;
+  }
+
+  if (path === '/terms-and-conditions') {
+    return <LegalPage type="terms" />;
+  }
 
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
@@ -68,15 +76,7 @@ export default function App() {
         <AboutSection />
       </main>
 
-      <Footer
-        onOpenPrivacy={() => setLegalModalType('privacy')}
-        onOpenTerms={() => setLegalModalType('terms')}
-      />
-
-      <LegalModals
-        type={legalModalType}
-        onClose={() => setLegalModalType(null)}
-      />
+      <Footer />
     </div>
   );
 }
