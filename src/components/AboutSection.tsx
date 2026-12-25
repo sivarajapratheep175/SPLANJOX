@@ -82,7 +82,7 @@ export const AboutSection: React.FC = () => {
             </div>
           </div>
 
-          <div className="lg:col-span-7">
+          {/* <div className="lg:col-span-7">
             <figure className="rounded-2xl border border-slate-200 bg-white p-2.5 sm:p-3 shadow-sm">
               <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-[#080F1C]">
                 <video
@@ -102,7 +102,7 @@ export const AboutSection: React.FC = () => {
 
             </figure>
           </div>
-        </div>
+        </div> */}
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {PILLARS.map((pillar) => {
