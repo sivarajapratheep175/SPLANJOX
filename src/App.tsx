@@ -61,7 +61,7 @@ export default function App() {
 
         <CoreCapabilitiesSection />
 
-        <SelectedProjectsSection />
+        {/* <SelectedProjectsSection /> */}
 
         <ExperienceStatsSection />
 
@@ -69,9 +69,9 @@ export default function App() {
 
         <HowWeWorkSection />
 
-        <UserFeedbackSection />
+        {/* <UserFeedbackSection /> */}
 
-        <LatestUpdatesSection />
+        {/* <LatestUpdatesSection /> */}
 
         <AboutSection />
       </main>
