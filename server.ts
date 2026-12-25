@@ -1,6 +1,6 @@
 import 'dotenv/config';
 import express, { type Request, type Response } from 'express';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';
@@ -41,17 +41,19 @@ interface RateLimitEntry {
 const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000;
 const RATE_LIMIT_MAX_REQUESTS = 5;
 const rateLimitStore = new Map<string, RateLimitEntry>();
+let persistWriteQueue: Promise<void> = Promise.resolve();
 
 function getClientIp(req: Request): string {
-  const forwarded = req.headers['x-forwarded-for'];
-  if (typeof forwarded === 'string' && forwarded.length > 0) {
-    return forwarded.split(',')[0].trim();
-  }
-  return req.socket.remoteAddress || 'unknown';
+  return req.ip || req.socket.remoteAddress || 'unknown';
 }
 
 function checkRateLimit(ip: string): boolean {
   const now = Date.now();
+  for (const [key, entry] of rateLimitStore) {
+    if (entry.resetAt <= now) {
+      rateLimitStore.delete(key);
+    }
+  }
   const existing = rateLimitStore.get(ip);
 
   if (!existing || existing.resetAt <= now) {
@@ -75,24 +77,30 @@ function isValidEmail(email: string): boolean {
 async function persistInquiry(inquiry: ContactInquiry): Promise<void> {
   const dataDir = path.join(process.cwd(), 'data');
   const filePath = path.join(dataDir, 'inquiries.json');
+  const operation = persistWriteQueue.then(async () => {
+    await mkdir(dataDir, { recursive: true });
 
-  await mkdir(dataDir, { recursive: true });
-
-  let existing: ContactInquiry[] = [];
-  if (existsSync(filePath)) {
-    try {
-      const raw = await readFile(filePath, 'utf8');
-      const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed)) {
-        existing = parsed;
+    let existing: ContactInquiry[] = [];
+    if (existsSync(filePath)) {
+      try {
+        const raw = await readFile(filePath, 'utf8');
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          existing = parsed;
+        }
+      } catch {
+        existing = [];
       }
-    } catch {
-      existing = [];
     }
-  }
 
-  existing.push(inquiry);
-  await writeFile(filePath, JSON.stringify(existing, null, 2), 'utf8');
+    existing.push(inquiry);
+    const tempFilePath = `${filePath}.${randomUUID()}.tmp`;
+    await writeFile(tempFilePath, JSON.stringify(existing, null, 2), 'utf8');
+    await rename(tempFilePath, filePath);
+  });
+
+  persistWriteQueue = operation.catch(() => undefined);
+  await operation;
 }
 
 async function sendViaResend(inquiry: ContactInquiry): Promise<{ sent: boolean; error?: string }> {
@@ -142,7 +150,7 @@ async function sendViaResend(inquiry: ContactInquiry): Promise<{ sent: boolean; 
 
 async function startServer(): Promise<void> {
   const app = express();
-  app.set('trust proxy', true);
+  app.set('trust proxy', 1);
   app.use(express.json({ limit: '64kb' }));
 
   app.get('/api/health', (_req: Request, res: Response) => {

@@ -61,7 +61,7 @@ export default function App() {
 
         <CoreCapabilitiesSection />
 
-        {/* <SelectedProjectsSection /> */}
+        <SelectedProjectsSection />
 
         <ExperienceStatsSection />
 

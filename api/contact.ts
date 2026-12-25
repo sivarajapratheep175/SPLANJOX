@@ -37,18 +37,29 @@ const RATE_LIMIT_MAX_REQUESTS = 5;
 const rateLimitStore = new Map<string, RateLimitEntry>();
 
 function getClientIp(req: ApiRequest): string {
-  const forwarded = req.headers['x-forwarded-for'];
-  if (typeof forwarded === 'string' && forwarded.length > 0) {
-    return forwarded.split(',')[0].trim();
+  const cloudflareIp = req.headers['cf-connecting-ip'];
+  if (typeof cloudflareIp === 'string' && cloudflareIp.length > 0) {
+    return cloudflareIp.trim();
   }
-  if (Array.isArray(forwarded) && forwarded.length > 0) {
-    return forwarded[0].trim();
+  if (Array.isArray(cloudflareIp) && cloudflareIp.length > 0) {
+    return cloudflareIp[0].trim();
   }
+
+  const vercelIp = req.headers['x-vercel-forwarded-for'];
+  if (typeof vercelIp === 'string' && vercelIp.length > 0) {
+    return vercelIp.split(',')[0].trim();
+  }
+
   return req.socket?.remoteAddress || 'unknown';
 }
 
 function checkRateLimit(ip: string): boolean {
   const now = Date.now();
+  for (const [key, entry] of rateLimitStore) {
+    if (entry.resetAt <= now) {
+      rateLimitStore.delete(key);
+    }
+  }
   const existing = rateLimitStore.get(ip);
 
   if (!existing || existing.resetAt <= now) {
