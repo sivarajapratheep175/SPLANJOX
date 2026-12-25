@@ -31,7 +31,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             thoughtful creative design.
           </p>
 
-          <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3.5 sm:gap-4 pt-2">
+          {/* <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3.5 sm:gap-4 pt-2">
             <button
               type="button"
               onClick={onStartProject}
@@ -48,7 +48,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               Explore Our Work
               <ArrowRight aria-hidden="true" className="w-4 h-4" />
             </button>
-          </div>
+          </div> */}
         </div>
       </div>
     </section>
