@@ -61,7 +61,7 @@ export const AboutSection: React.FC = () => {
                   <h3 className="text-base font-bold text-[#080F1C]">
                     Sivaraja Pratheep
                   </h3>
-                  <p className="text-sm font-medium text-[#2563EB]">Founder</p>
+                  <p className="text-sm font-medium text-[#2563EB]">Co-Founder</p>
                 </div>
                 <a
                   href={OFFICIAL_FOUNDER_LINKEDIN_URL}
