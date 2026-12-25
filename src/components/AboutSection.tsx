@@ -79,7 +79,12 @@ export const AboutSection: React.FC = () => {
 
           <div className="lg:col-span-7">
             <figure className="rounded-2xl border border-slate-200 bg-white p-2.5 sm:p-3 shadow-sm">
-              <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-[#080F1C]">
+              <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-[#080F1C] flex items-center justify-center p-10 sm:p-16">
+                <img
+                  src="/assets/aistudio/Name.png"
+                  alt="SPLANJOX"
+                  className="w-full max-w-[320px] sm:max-w-[380px] h-auto object-contain select-none"
+                />
                 {/* <video
                   controls
                   playsInline
